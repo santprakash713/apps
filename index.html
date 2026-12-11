@@ -1,48 +1,152 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notepad 6.26 — Sant Prakash</title>
-<meta name="description" content="Notepad 6.26: बोलकर लिखने और TalkBack के लिए बना एंड्रॉयड नोटपैड।">
+<meta name="description" content="Notepad 6.26: an Android notepad for writing by voice and for using with a screen reader.">
 <style>
   :root { --ink:#1d1a1b; --soft:#5d585a; --line:#e7e5e6; --accent:#2f6b5e; }
   * { box-sizing: border-box; }
   html, body { margin:0; background:#fff; color:var(--ink); }
-  body { font-family: "Noto Sans Devanagari", "Nirmala UI", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.75; font-size:19px; }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 28px 22px 64px; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.7; font-size:19px; }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 28px 22px 64px; }
   .masthead { font-size:17px; letter-spacing:.01em; color:var(--soft); font-weight:600; padding-bottom:14px; border-bottom:1px solid var(--line); }
   h1 { font-size:34px; line-height:1.2; margin:30px 0 6px; font-weight:700; }
   h1 .ver { color:var(--soft); font-weight:600; font-size:22px; display:block; margin-top:6px; }
-  .lead { font-size:20px; color:var(--ink); margin:18px 0 26px; }
-  p { margin:0 0 18px; }
-  .byline { color:var(--soft); font-size:16px; margin:26px 0 30px; }
+  .lead { font-size:20px; margin:18px 0 26px; }
+  h2 { font-size:23px; line-height:1.3; margin:36px 0 10px; font-weight:700; }
+  p { margin:0 0 16px; }
+  ul { margin:0 0 16px; padding-left:22px; }
+  li { margin:0 0 10px; }
+  .byline { color:var(--soft); font-size:16px; margin:34px 0 30px; }
   a.download { display:block; text-align:center; text-decoration:none; background:var(--accent); color:#fff; font-weight:700; font-size:21px; padding:18px 24px; border-radius:12px; }
   a.download:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
   .meta { color:var(--soft); font-size:15px; margin:14px 0 0; text-align:center; }
-  @media (min-width:700px){ body{font-size:20px;} h1{font-size:40px;} .wrap{padding-top:40px;} }
+  @media (min-width:700px){ body{font-size:20px;} h1{font-size:40px;} h2{font-size:26px;} .wrap{padding-top:40px;} }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="masthead">Sant Prakash</div>
 
-  <h1>Notepad<span class="ver">संस्करण 6.26</span></h1>
+  <h1>Notepad<span class="ver">Version 6.26</span></h1>
 
-  <p class="lead">एक सादा एंड्रॉयड नोटपैड, उन लोगों के लिए बना है जो टाइप करने से ज़्यादा बोलकर लिखना पसंद करते हैं, और उनके लिए भी जो फ़ोन स्क्रीन रीडर से चलाते हैं।</p>
+  <p class="lead">Notepad is a simple Android notepad for people who would rather speak than type, and for people who use a phone with a screen reader.</p>
 
-  <p>Notepad में नोट लिखना वैसा ही आसान है जैसा कागज़ पर लिखना। खोलिए, लिखिए, और नोट वहीं फ़ोन में सुरक्षित रहता है। ऐप हल्का है, बीच में कुछ नहीं टोकता, और हर काम के बाद आवाज़ में बताता है कि क्या हुआ, ताकि स्क्रीन देखे बिना भी पता चले।</p>
+  <h2>What Notepad is</h2>
+  <ul>
+    <li>An Android app for phones running Android 5.0 and newer.</li>
+    <li>Your notes are kept in the app's own private storage on the phone. There is no account, no sign-in and no sync.</li>
+    <li>The whole app is built for a screen reader. Every button has a spoken description, moving between screens moves the focus, and results and errors are announced.</li>
+    <li>The internet is used only for the AI features and for checking for updates. There are no ads, no analytics and no tracking.</li>
+  </ul>
 
-  <p>बोलकर लिखने के लिए जहाँ भी टेक्स्ट लिखने की जगह हो, वहाँ एक तैरता हुआ “बोलकर लिखें” बटन दिखता है। उसे दबाइए, अपनी बात बोलिए, और वह सीधे नोट में जुड़ जाती है। अलग से कोई कीबोर्ड खोलने की ज़रूरत नहीं।</p>
+  <h2>The notes list</h2>
+  <ul>
+    <li>Every note, newest first, one row each: its title or first line, the date it last changed, and a spoken description of the row.</li>
+    <li>A New Note button at the top.</li>
+    <li>Tap a row to open that note.</li>
+    <li>In selection mode a tap ticks or unticks the row instead.</li>
+    <li>Each row has a menu with Select and Delete.</li>
+    <li>The selection bar says how many notes are picked and can delete them all at once. Deleting asks first.</li>
+  </ul>
 
-  <p>“अपना टेक्स्ट सुधारें” वाला हिस्सा उन शब्दों को ठीक करता है जो टाइप करते या बोलते समय गलत लिपि में आ जाते हैं। हिंदी शब्द देवनागरी में आते हैं और अंग्रेज़ी शब्द अंग्रेज़ी में, बिना किसी अनुवाद के। नीचे दिए “साफ़ करें” बटन से वह बॉक्स एक दबाव में खाली हो जाता है।</p>
+  <h2>Writing a note</h2>
+  <ul>
+    <li>A title field and a multi-line text field.</li>
+    <li>Live counters for words, characters, paragraphs and lines, also read out as one description.</li>
+    <li>A Save button. Going back also saves, and says "Saved".</li>
+    <li>Undo and Redo.</li>
+    <li>Find, with Previous, Next and Close, and the match highlighted. Replace one match or all of them.</li>
+    <li>Select all, Copy, Paste and Clear. Clear asks first.</li>
+  </ul>
 
-  <p>नोट भेजना भी सीधा है। पूरा नोट जैसा है वैसा ही साझा होता है। लंबा नोट कटता नहीं: ऐप उसे एक टेक्स्ट फ़ाइल की तरह भेजता है, इसलिए जो लिखा है वह पूरा पहुँचता है। और नया संस्करण ऐप के अंदर ही आ जाता है, अलग से कुछ करने की ज़रूरत नहीं।</p>
+  <h2>Correcting text</h2>
+  <ul>
+    <li>Opens a box where you type or dictate the text you want fixed, with Clear, Dictate and Correct.</li>
+    <li>Correct offers five styles: Translate in English and Correct, Casual, Grammar only, Professional, and Fun. Tapping one starts it.</li>
+    <li>The corrected text appears on its own screen, with Copy, Clear and Back.</li>
+    <li>It keeps every fact, fixes spelling, grammar, punctuation and capitals, and adds or removes nothing.</li>
+    <li>It keeps mixed Hindi and English the way you write them: English words in Latin letters, Hindi words in Devanagari, with no translation between them.</li>
+    <li>Correcting text needs an internet connection.</li>
+  </ul>
+
+  <h2>The AI editor</h2>
+  <ul>
+    <li>A chat screen about your notes. You type or dictate a message and press Send.</li>
+    <li>Replies are read aloud with the app's own Hindi voices on the phone, and with the phone's voice if those are not available.</li>
+    <li>The AI can act on your notes, and the app performs each action itself: list, search, read, create, edit, append, save, export to a file, and delete. Each action is announced.</li>
+    <li>The AI editor needs an internet connection.</li>
+  </ul>
+
+  <h2>Voice typing</h2>
+  <ul>
+    <li>Continuous dictation that does not stop when you pause. It restarts by itself and the text keeps growing until you stop it.</li>
+    <li>While it is recording, other audio pauses, and it resumes by itself when the dictation ends.</li>
+    <li>It is available in the Correct Text box, in the AI editor's message box, and through the floating Dictate button.</li>
+    <li>It uses the phone's own speech recogniser, so it needs the phone's speech service and the microphone permission.</li>
+  </ul>
+
+  <h2>The floating Dictate button</h2>
+  <ul>
+    <li>A button drawn over other apps, near the middle of the right edge of the screen.</li>
+    <li>It appears when a text field has focus in another app and hides when none does. It never appears inside Notepad itself.</li>
+    <li>Tap it, speak, and the text is cleaned up and inserted into the field that has focus. If the cleanup fails, nothing is inserted and the button becomes Retry.</li>
+    <li>After inserting, it hands the screen reader to the text box so the new text is read back to you.</li>
+    <li>It needs the microphone permission, permission to display over other apps, the app's accessibility service switched on, a notification, and an internet connection.</li>
+    <li>A "Check why the button is not showing" screen has one row for each of those requirements, each with a fix button, plus a test button and a battery optimisation row.</li>
+    <li>It comes back by itself after a reboot or an app update if it was switched on.</li>
+  </ul>
+
+  <h2>What the accessibility service does</h2>
+  <ul>
+    <li>It tells the floating button when a text field is active, and it sets text in the field that has focus.</li>
+    <li>It does not read the text on your screen and it does not press keys.</li>
+  </ul>
+
+  <h2>Hearing a note</h2>
+  <ul>
+    <li>Three Hindi voices are built into the app: Pratham (male), Priyamvada (female) and Rohan (male). They work on the phone, with nothing to download and no internet needed.</li>
+    <li>A Voices screen ticks which one is the default.</li>
+    <li>Generate Speech Using This Note turns the note into audio, shows progress, then a result screen with Play, Pause and Download.</li>
+    <li>Download writes an MP3 file into Downloads/Notepad.</li>
+  </ul>
+
+  <h2>Sharing and saving</h2>
+  <ul>
+    <li>Share sends a note of up to 4000 characters as plain text. A longer note becomes a .txt file, so the app receiving it cannot cut it short.</li>
+    <li>Save as .txt writes the note to Downloads/Notepad and says the file name and where it went.</li>
+  </ul>
+
+  <h2>Backup</h2>
+  <ul>
+    <li>Backup All Notes puts every note into one .txt file with its title, its text and the time it last changed, in Downloads/Notepad.</li>
+    <li>It says how many notes went in and where the file is.</li>
+  </ul>
+
+  <h2>Typing practice</h2>
+  <ul>
+    <li>A timer in minutes, typing in the note with a live word count.</li>
+    <li>When the timer ends it shows Time, Words, Characters, Paragraphs, Lines and Final WPM, each on its own line that a screen reader can read.</li>
+  </ul>
+
+  <h2>Updates</h2>
+  <ul>
+    <li>Notepad checks for a new version when it opens, and from Check for Updates.</li>
+    <li>It shows the new version and what changed, with Update and Ignore.</li>
+    <li>The download runs in the background, so it carries on if you close the app. Then it offers Install and says when the new version is in.</li>
+  </ul>
+
+  <h2>Working without internet</h2>
+  <ul>
+    <li>Everything except the AI features and the update check works with no internet: the notes, the editor, find and replace, save, share, backup, speech and the MP3 file, and typing practice.</li>
+  </ul>
 
   <p class="byline">Created by Sant Prakash</p>
 
-  <a class="download" href="https://github.com/santprakash713/apps/releases/download/notepad-6.26/Notepad-6.26.apk">Notepad 6.26 डाउनलोड करें</a>
-  <p class="meta">APK · 210 MB · Android</p>
+  <a class="download" href="https://github.com/santprakash713/apps/releases/download/notepad-6.26/Notepad-6.26.apk">Download Notepad 6.26</a>
+  <p class="meta">APK · 210 MB · Android 5.0 and newer</p>
 </div>
 </body>
 </html>
