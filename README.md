@@ -1,2 +1,0 @@
-# apps
-Sant Prakash apps
