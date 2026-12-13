@@ -3,150 +3,303 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notepad 6.26 — Sant Prakash</title>
-<meta name="description" content="Notepad 6.26: an Android notepad for writing by voice and for using with a screen reader.">
+<title>Sant Prakash All Apps</title>
+<meta name="description" content="Sant Prakash All Apps: every Android app made by Sant Prakash, built for screen reader users. Notepad and Accessible Games, each with what it does, its latest version, what is new, and a direct download.">
 <style>
   :root { --ink:#1d1a1b; --soft:#5d585a; --line:#e7e5e6; --accent:#2f6b5e; }
   * { box-sizing: border-box; }
   html, body { margin:0; background:#fff; color:var(--ink); }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.7; font-size:19px; }
   .wrap { max-width: 700px; margin: 0 auto; padding: 28px 22px 64px; }
+  .skip { position:absolute; left:-9999px; top:0; }
+  .skip:focus { position:static; display:block; background:#1d1a1b; color:#fff; padding:14px 18px; font-weight:700; text-decoration:none; }
   .masthead { font-size:17px; letter-spacing:.01em; color:var(--soft); font-weight:600; padding-bottom:14px; border-bottom:1px solid var(--line); }
   h1 { font-size:34px; line-height:1.2; margin:30px 0 6px; font-weight:700; }
-  h1 .ver { color:var(--soft); font-weight:600; font-size:22px; display:block; margin-top:6px; }
   .lead { font-size:20px; margin:18px 0 26px; }
-  h2 { font-size:23px; line-height:1.3; margin:36px 0 10px; font-weight:700; }
+  h2 { font-size:26px; line-height:1.3; margin:40px 0 10px; font-weight:700; }
+  h3 { font-size:22px; line-height:1.3; margin:30px 0 8px; font-weight:700; }
   p { margin:0 0 16px; }
   ul { margin:0 0 16px; padding-left:22px; }
   li { margin:0 0 10px; }
-  .byline { color:var(--soft); font-size:16px; margin:34px 0 30px; }
-  a.download { display:block; text-align:center; text-decoration:none; background:var(--accent); color:#fff; font-weight:700; font-size:21px; padding:18px 24px; border-radius:12px; }
-  a.download:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .ver { color:var(--soft); font-weight:600; font-size:19px; margin:0 0 16px; }
+  .applist { list-style:none; padding:0; margin:0 0 20px; }
+  .applist li { margin:0 0 12px; }
+  .applist a { display:block; padding:18px 20px; border:2px solid var(--line); border-radius:12px; text-decoration:none; font-weight:700; font-size:20px; color:var(--ink); }
+  .applist a:hover { border-color:var(--accent); }
+  .byline { color:var(--soft); font-size:16px; margin:40px 0 0; }
+  a.download { display:block; text-align:center; text-decoration:none; background:var(--accent); color:#fff; font-weight:700; font-size:21px; padding:18px 24px; border-radius:12px; margin-top:22px; }
+  a.download:focus-visible, .applist a:focus-visible, .skip:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
   .meta { color:var(--soft); font-size:15px; margin:14px 0 0; text-align:center; }
-  @media (min-width:700px){ body{font-size:20px;} h1{font-size:40px;} h2{font-size:26px;} .wrap{padding-top:40px;} }
+  section { border-top:1px solid var(--line); margin-top:46px; }
+  @media (min-width:700px){ body{font-size:20px;} h1{font-size:40px;} h2{font-size:30px;} h3{font-size:24px;} .wrap{padding-top:40px;} }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the apps</a>
 <div class="wrap">
   <div class="masthead">Sant Prakash</div>
 
-  <h1>Notepad<span class="ver">Version 6.26</span></h1>
+  <h1>Sant Prakash All Apps</h1>
 
-  <p class="lead">Notepad is a simple Android notepad for people who would rather speak than type, and for people who use a phone with a screen reader.</p>
+  <p class="lead">Every app I have made, in one place. Each one is an Android app built to be used with a screen reader, and each one downloads straight from this page.</p>
 
-  <h2>What Notepad is</h2>
-  <ul>
-    <li>An Android app for phones running Android 5.0 and newer.</li>
-    <li>Your notes are kept in the app's own private storage on the phone. There is no account, no sign-in and no sync.</li>
-    <li>The whole app is built for a screen reader. Every button has a spoken description, moving between screens moves the focus, and results and errors are announced.</li>
-    <li>The internet is used only for the AI features and for checking for updates. There are no ads, no analytics and no tracking.</li>
-  </ul>
+  <main id="main">
 
-  <h2>The notes list</h2>
-  <ul>
-    <li>Every note, newest first, one row each: its title or first line, the date it last changed, and a spoken description of the row.</li>
-    <li>A New Note button at the top.</li>
-    <li>Tap a row to open that note.</li>
-    <li>In selection mode a tap ticks or unticks the row instead.</li>
-    <li>Each row has a menu with Select and Delete.</li>
-    <li>The selection bar says how many notes are picked and can delete them all at once. Deleting asks first.</li>
-  </ul>
+  <h2>The apps</h2>
+  <nav aria-label="The apps">
+    <ul class="applist">
+      <li><a href="#notepad">Notepad, version 6.26</a></li>
+      <li><a href="#accessible-games">Accessible Games, version 2.7.0</a></li>
+    </ul>
+  </nav>
 
-  <h2>Writing a note</h2>
-  <ul>
-    <li>A title field and a multi-line text field.</li>
-    <li>Live counters for words, characters, paragraphs and lines, also read out as one description.</li>
-    <li>A Save button. Going back also saves, and says "Saved".</li>
-    <li>Undo and Redo.</li>
-    <li>Find, with Previous, Next and Close, and the match highlighted. Replace one match or all of them.</li>
-    <li>Select all, Copy, Paste and Clear. Clear asks first.</li>
-  </ul>
+  <section id="notepad" aria-labelledby="notepad-name">
+    <h2 id="notepad-name">Notepad</h2>
+    <p class="ver">Version 6.26</p>
+    <p class="lead">Notepad is a simple Android notepad for people who would rather speak than type, and for people who use a phone with a screen reader.</p>
+    <p><strong>What it does.</strong> It writes and keeps your notes on the phone, corrects your text, types for you by voice, reads a note aloud in a Hindi voice, and turns a note into an MP3 file.</p>
+    <p><strong>Who it is for.</strong> People who would rather speak than type, and blind and low-vision people who use TalkBack.</p>
+    <a class="download" href="https://github.com/santprakash713/apps/releases/download/notepad-6.26/Notepad-6.26.apk">Download Notepad 6.26</a>
+    <p class="meta">APK · 210 MB · Android 5.0 and newer</p>
 
-  <h2>Correcting text</h2>
-  <ul>
-    <li>Opens a box where you type or dictate the text you want fixed, with Clear, Dictate and Correct.</li>
-    <li>Correct offers five styles: Translate in English and Correct, Casual, Grammar only, Professional, and Fun. Tapping one starts it.</li>
-    <li>The corrected text appears on its own screen, with Copy, Clear and Back.</li>
-    <li>It keeps every fact, fixes spelling, grammar, punctuation and capitals, and adds or removes nothing.</li>
-    <li>It keeps mixed Hindi and English the way you write them: English words in Latin letters, Hindi words in Devanagari, with no translation between them.</li>
-    <li>Correcting text needs an internet connection.</li>
-  </ul>
+    <h3>What is new in 6.26</h3>
+    <ul>
+      <li>Sharing a long note now sends the whole note as a text file, so nothing gets cut.</li>
+      <li>A line on screen tells you which way the note was shared.</li>
+    </ul>
 
-  <h2>The AI editor</h2>
-  <ul>
-    <li>A chat screen about your notes. You type or dictate a message and press Send.</li>
-    <li>Replies are read aloud with the app's own Hindi voices on the phone, and with the phone's voice if those are not available.</li>
-    <li>The AI can act on your notes, and the app performs each action itself: list, search, read, create, edit, append, save, export to a file, and delete. Each action is announced.</li>
-    <li>The AI editor needs an internet connection.</li>
-  </ul>
+    <h3>What Notepad is</h3>
+    <ul>
+      <li>An Android app for phones running Android 5.0 and newer.</li>
+      <li>Your notes are kept in the app's own private storage on the phone. There is no account, no sign-in and no sync.</li>
+      <li>The whole app is built for a screen reader. Every button has a spoken description, moving between screens moves the focus, and results and errors are announced.</li>
+      <li>The internet is used only for the AI features and for checking for updates. There are no ads, no analytics and no tracking.</li>
+    </ul>
 
-  <h2>Voice typing</h2>
-  <ul>
-    <li>Continuous dictation that does not stop when you pause. It restarts by itself and the text keeps growing until you stop it.</li>
-    <li>While it is recording, other audio pauses, and it resumes by itself when the dictation ends.</li>
-    <li>It is available in the Correct Text box, in the AI editor's message box, and through the floating Dictate button.</li>
-    <li>It uses the phone's own speech recogniser, so it needs the phone's speech service and the microphone permission.</li>
-  </ul>
+    <h3>The notes list</h3>
+    <ul>
+      <li>Every note, newest first, one row each: its title or first line, the date it last changed, and a spoken description of the row.</li>
+      <li>A New Note button at the top.</li>
+      <li>Tap a row to open that note.</li>
+      <li>In selection mode a tap ticks or unticks the row instead.</li>
+      <li>Each row has a menu with Select and Delete.</li>
+      <li>The selection bar says how many notes are picked and can delete them all at once. Deleting asks first.</li>
+    </ul>
 
-  <h2>The floating Dictate button</h2>
-  <ul>
-    <li>A button drawn over other apps, near the middle of the right edge of the screen.</li>
-    <li>It appears when a text field has focus in another app and hides when none does. It never appears inside Notepad itself.</li>
-    <li>Tap it, speak, and the text is cleaned up and inserted into the field that has focus. If the cleanup fails, nothing is inserted and the button becomes Retry.</li>
-    <li>After inserting, it hands the screen reader to the text box so the new text is read back to you.</li>
-    <li>It needs the microphone permission, permission to display over other apps, the app's accessibility service switched on, a notification, and an internet connection.</li>
-    <li>A "Check why the button is not showing" screen has one row for each of those requirements, each with a fix button, plus a test button and a battery optimisation row.</li>
-    <li>It comes back by itself after a reboot or an app update if it was switched on.</li>
-  </ul>
+    <h3>Writing a note</h3>
+    <ul>
+      <li>A title field and a multi-line text field.</li>
+      <li>Live counters for words, characters, paragraphs and lines, also read out as one description.</li>
+      <li>A Save button. Going back also saves, and says "Saved".</li>
+      <li>Undo and Redo.</li>
+      <li>Find, with Previous, Next and Close, and the match highlighted. Replace one match or all of them.</li>
+      <li>Select all, Copy, Paste and Clear. Clear asks first.</li>
+    </ul>
 
-  <h2>What the accessibility service does</h2>
-  <ul>
-    <li>It tells the floating button when a text field is active, and it sets text in the field that has focus.</li>
-    <li>It does not read the text on your screen and it does not press keys.</li>
-  </ul>
+    <h3>Correcting text</h3>
+    <ul>
+      <li>Opens a box where you type or dictate the text you want fixed, with Clear, Dictate and Correct.</li>
+      <li>Correct offers five styles: Translate in English and Correct, Casual, Grammar only, Professional, and Fun. Tapping one starts it.</li>
+      <li>The corrected text appears on its own screen, with Copy, Clear and Back.</li>
+      <li>It keeps every fact, fixes spelling, grammar, punctuation and capitals, and adds or removes nothing.</li>
+      <li>It keeps mixed Hindi and English the way you write them: English words in Latin letters, Hindi words in Devanagari, with no translation between them.</li>
+      <li>Correcting text needs an internet connection.</li>
+    </ul>
 
-  <h2>Hearing a note</h2>
-  <ul>
-    <li>Three Hindi voices are built into the app: Pratham (male), Priyamvada (female) and Rohan (male). They work on the phone, with nothing to download and no internet needed.</li>
-    <li>A Voices screen ticks which one is the default.</li>
-    <li>Generate Speech Using This Note turns the note into audio, shows progress, then a result screen with Play, Pause and Download.</li>
-    <li>Download writes an MP3 file into Downloads/Notepad.</li>
-  </ul>
+    <h3>The AI editor</h3>
+    <ul>
+      <li>A chat screen about your notes. You type or dictate a message and press Send.</li>
+      <li>Replies are read aloud with the app's own Hindi voices on the phone, and with the phone's voice if those are not available.</li>
+      <li>The AI can act on your notes, and the app performs each action itself: list, search, read, create, edit, append, save, export to a file, and delete. Each action is announced.</li>
+      <li>The AI editor needs an internet connection.</li>
+    </ul>
 
-  <h2>Sharing and saving</h2>
-  <ul>
-    <li>Share sends a note of up to 4000 characters as plain text. A longer note becomes a .txt file, so the app receiving it cannot cut it short.</li>
-    <li>Save as .txt writes the note to Downloads/Notepad and says the file name and where it went.</li>
-  </ul>
+    <h3>Voice typing</h3>
+    <ul>
+      <li>Continuous dictation that does not stop when you pause. It restarts by itself and the text keeps growing until you stop it.</li>
+      <li>While it is recording, other audio pauses, and it resumes by itself when the dictation ends.</li>
+      <li>It is available in the Correct Text box, in the AI editor's message box, and through the floating Dictate button.</li>
+      <li>It uses the phone's own speech recogniser, so it needs the phone's speech service and the microphone permission.</li>
+    </ul>
 
-  <h2>Backup</h2>
-  <ul>
-    <li>Backup All Notes puts every note into one .txt file with its title, its text and the time it last changed, in Downloads/Notepad.</li>
-    <li>It says how many notes went in and where the file is.</li>
-  </ul>
+    <h3>The floating Dictate button</h3>
+    <ul>
+      <li>A button drawn over other apps, near the middle of the right edge of the screen.</li>
+      <li>It appears when a text field has focus in another app and hides when none does. It never appears inside Notepad itself.</li>
+      <li>Tap it, speak, and the text is cleaned up and inserted into the field that has focus. If the cleanup fails, nothing is inserted and the button becomes Retry.</li>
+      <li>After inserting, it hands the screen reader to the text box so the new text is read back to you.</li>
+      <li>It needs the microphone permission, permission to display over other apps, the app's accessibility service switched on, a notification, and an internet connection.</li>
+      <li>A "Check why the button is not showing" screen has one row for each of those requirements, each with a fix button, plus a test button and a battery optimisation row.</li>
+      <li>It comes back by itself after a reboot or an app update if it was switched on.</li>
+    </ul>
 
-  <h2>Typing practice</h2>
-  <ul>
-    <li>A timer in minutes, typing in the note with a live word count.</li>
-    <li>When the timer ends it shows Time, Words, Characters, Paragraphs, Lines and Final WPM, each on its own line that a screen reader can read.</li>
-  </ul>
+    <h3>What the accessibility service does</h3>
+    <ul>
+      <li>It tells the floating button when a text field is active, and it sets text in the field that has focus.</li>
+      <li>It does not read the text on your screen and it does not press keys.</li>
+    </ul>
 
-  <h2>Updates</h2>
-  <ul>
-    <li>Notepad checks for a new version when it opens, and from Check for Updates.</li>
-    <li>It shows the new version and what changed, with Update and Ignore.</li>
-    <li>The download runs in the background, so it carries on if you close the app. Then it offers Install and says when the new version is in.</li>
-  </ul>
+    <h3>Hearing a note</h3>
+    <ul>
+      <li>Three Hindi voices are built into the app: Pratham (male), Priyamvada (female) and Rohan (male). They work on the phone, with nothing to download and no internet needed.</li>
+      <li>A Voices screen ticks which one is the default.</li>
+      <li>Generate Speech Using This Note turns the note into audio, shows progress, then a result screen with Play, Pause and Download.</li>
+      <li>Download writes an MP3 file into Downloads/Notepad.</li>
+    </ul>
 
-  <h2>Working without internet</h2>
-  <ul>
-    <li>Everything except the AI features and the update check works with no internet: the notes, the editor, find and replace, save, share, backup, speech and the MP3 file, and typing practice.</li>
-  </ul>
+    <h3>Sharing and saving</h3>
+    <ul>
+      <li>Share sends a note of up to 4000 characters as plain text. A longer note becomes a .txt file, so the app receiving it cannot cut it short.</li>
+      <li>Save as .txt writes the note to Downloads/Notepad and says the file name and where it went.</li>
+    </ul>
+
+    <h3>Backup</h3>
+    <ul>
+      <li>Backup All Notes puts every note into one .txt file with its title, its text and the time it last changed, in Downloads/Notepad.</li>
+      <li>It says how many notes went in and where the file is.</li>
+    </ul>
+
+    <h3>Typing practice</h3>
+    <ul>
+      <li>A timer in minutes, typing in the note with a live word count.</li>
+      <li>When the timer ends it shows Time, Words, Characters, Paragraphs, Lines and Final WPM, each on its own line that a screen reader can read.</li>
+    </ul>
+
+    <h3>Updates</h3>
+    <ul>
+      <li>Notepad checks for a new version when it opens, and from Check for Updates.</li>
+      <li>It shows the new version and what changed, with Update and Ignore.</li>
+      <li>The download runs in the background, so it carries on if you close the app. Then it offers Install and says when the new version is in.</li>
+    </ul>
+
+    <h3>Working without internet</h3>
+    <ul>
+      <li>Everything except the AI features and the update check works with no internet: the notes, the editor, find and replace, save, share, backup, speech and the MP3 file, and typing practice.</li>
+    </ul>
+  </section>
+
+  <section id="accessible-games" aria-labelledby="accessible-games-name">
+    <h2 id="accessible-games-name">Accessible Games</h2>
+    <p class="ver">Version 2.7.0</p>
+    <p class="lead">Accessible Games is an Android games app for blind and low-vision players. Three games, played against the robot on one phone or against another person online, with the whole app spoken out loud.</p>
+    <p><strong>What it does.</strong> Rock Paper Scissors, Hide and Seek and Tic-Tac-Toe, against the robot or online with another person, with rooms, chat, voice messages, voice calls and a scoreboard.</p>
+    <p><strong>Who it is for.</strong> Blind and low-vision players, and anyone using TalkBack.</p>
+    <a class="download" href="https://github.com/santprakash713/apps/releases/download/accessible-games-2.7.0/AccessibleGames-2.7.0.apk">Download Accessible Games 2.7.0</a>
+    <p class="meta">APK · 22 MB · Android 10 and newer</p>
+
+    <h3>What is new in 2.7.0</h3>
+    <ul>
+      <li>Cricket is gone. The app now holds only the games it was built for: Rock Paper Scissors, Hide and Seek and Tic-Tac-Toe, online or against the robot.</li>
+      <li>Smaller download and a cleaner home screen: Explore, Play with Robot, Play Online Multiplayer Games, Profile.</li>
+      <li>Check for Updates reaches the newest build.</li>
+    </ul>
+
+    <h3>What Accessible Games is</h3>
+    <ul>
+      <li>An Android app for phones running Android 10 and newer.</li>
+      <li>It is made for blind and low-vision players, and for using with TalkBack. Every button has a spoken name, every square of a board has a spoken name, headings take the focus, and each result and each turn is spoken.</li>
+      <li>You sign in with a Google account when you open the app. Your name, the games you have played, your wins and your level are saved to that account.</li>
+      <li>Three games: Rock Paper Scissors, Hide and Seek, and Tic-Tac-Toe.</li>
+      <li>Every game can be played two ways: against the robot on one phone, or online against another player in a room.</li>
+    </ul>
+
+    <h3>The home screen</h3>
+    <ul>
+      <li>Your name and your level on the first row, for example "Sant Prakash, Level One". Tap it to open your profile.</li>
+      <li>Explore, which holds the links and Check for Updates.</li>
+      <li>Play with Robot.</li>
+      <li>Play Online Multiplayer Games.</li>
+      <li>When a new version is ready, a line on the home screen says so, and the app also checks by itself while it is open.</li>
+    </ul>
+
+    <h3>Rock Paper Scissors</h3>
+    <ul>
+      <li>Three buttons: Rock, Paper and Scissors. One round at a time, and whose turn it is is spoken.</li>
+      <li>Six recorded sounds, one for each matchup, so a round is heard and not only read.</li>
+      <li>The round result is spoken, then the next turn is spoken after it has finished, never over it.</li>
+      <li>Against the robot, or online against the other player in the room.</li>
+    </ul>
+
+    <h3>Hide and Seek</h3>
+    <ul>
+      <li>Six places to hide: Kitchen, School Room, Bedroom, Bathroom, Store Room and Balcony.</li>
+      <li>Each round you hide in one place and the other side searches one place.</li>
+      <li>After every round the app says the whole thing, for example "You were hiding in the Kitchen. Robot searched the Bedroom. You win this round."</li>
+      <li>Online, it says the other player's real name in place of the robot's.</li>
+    </ul>
+
+    <h3>Tic-Tac-Toe</h3>
+    <ul>
+      <li>A three by three board drawn from a photograph of a real wooden board, with black X and blue O pieces drawn inside their own squares.</li>
+      <li>The nine squares are named Cell One to Cell Nine for TalkBack, and the square says its mark once it is taken.</li>
+      <li>The board fills the width of the phone and nothing on that screen scrolls.</li>
+      <li>Under the board: Total Rounds Completed, then each player's rounds, filled in as the game goes.</li>
+      <li>A View Scoreboard button below the board.</li>
+    </ul>
+
+    <h3>Playing against the robot</h3>
+    <ul>
+      <li>Tap Play with Robot, choose the game and the number of rounds, and tap Play.</li>
+      <li>All three games work this way, on one phone, with no second player and no room.</li>
+      <li>The rounds can be 5, 10, 15, 20, 25, 30, 35 or 40.</li>
+      <li>The game and the rounds you chose last are remembered, so the page opens on them next time.</li>
+    </ul>
+
+    <h3>Playing online multiplayer</h3>
+    <ul>
+      <li>Create a room: choose the game and the rounds, then Create Room. The room opens on a lobby screen.</li>
+      <li>The lobby shows Slot One, Slot Two and a waiting list. The room is full at two players, and anyone after that goes to the waiting list.</li>
+      <li>Start Game starts the match. Both phones then see the same round, the same turn and the same scores.</li>
+      <li>The room creator manages the players: a waiting player can be moved into a free slot, and a player can be blocked from the room.</li>
+      <li>Update Game Format changes the game and the rounds of a room that already exists, and both phones announce the change.</li>
+      <li>The room closes when its players leave, and a room left idle is cleared away.</li>
+    </ul>
+
+    <h3>Chat, voice messages and voice calls</h3>
+    <ul>
+      <li>Send Message opens the room's chat, and Chat History reads it back.</li>
+      <li>Send Voice Message records a voice message, plays it back for you, and sends it to the other player.</li>
+      <li>Voice Call calls the other player from the room. The other phone rings, with Accept and Decline, and either side can end the call.</li>
+    </ul>
+
+    <h3>The scoreboard</h3>
+    <ul>
+      <li>Total Rounds Completed, and then how many rounds each player has won.</li>
+      <li>It is spoken in the same order the screen shows it, so a screen reader reads it the way it is laid out.</li>
+    </ul>
+
+    <h3>Levels and your profile</h3>
+    <ul>
+      <li>One win is one level. The level is shown next to your name on the home screen.</li>
+      <li>The profile shows Total Games Played, Total Wins and your level.</li>
+      <li>Edit Profile changes the name other players see in a room.</li>
+    </ul>
+
+    <h3>Explore</h3>
+    <ul>
+      <li>Contact Creator, my WhatsApp group, my WhatsApp channel, my Telegram group, my Telegram channel and my YouTube channel, one link on each row.</li>
+      <li>Check for Updates sits inside Explore, after the links.</li>
+      <li>The game sounds are from Pixabay and are used under the Pixabay Content License.</li>
+    </ul>
+
+    <h3>Updates</h3>
+    <ul>
+      <li>The app checks for a new version when it opens, and from Check for Updates.</li>
+      <li>It shows the new version and what changed, with Update and Ignore.</li>
+      <li>The download runs in the background and carries on if you close the app. Then it offers Install and says when the new version is in.</li>
+    </ul>
+
+    <h3>What you need</h3>
+    <ul>
+      <li>A phone running Android 10 or newer.</li>
+      <li>An internet connection to sign in, to play online, to use voice calls and to check for updates.</li>
+      <li>The microphone permission for voice messages and voice calls.</li>
+    </ul>
+  </section>
+
+  </main>
 
   <p class="byline">Created by Sant Prakash</p>
-
-  <a class="download" href="https://github.com/santprakash713/apps/releases/download/notepad-6.26/Notepad-6.26.apk">Download Notepad 6.26</a>
-  <p class="meta">APK · 210 MB · Android 5.0 and newer</p>
 </div>
 </body>
 </html>
