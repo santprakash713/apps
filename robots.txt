@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://santprakash713.github.io/apps/sitemap.xml
