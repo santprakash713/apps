@@ -1,0 +1,29 @@
+name: Clear old App Creator builds
+
+# Visitors' builds are public release assets in this repository, so they are deleted a day after they
+# are made. The build workflow does the same at the end of every build; this sweep covers the hours
+# when nobody is building, so nothing can pile up.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deleting builds older than a day
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate \
+            --jq '.[] | select(.tag_name | startswith("build-")) | select((.created_at | fromdate) < (now - 86400)) | .id' \
+            | while read -r id; do
+                gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" && echo "deleted $id"
+              done
+          echo "sweep done"
