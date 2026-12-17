@@ -51,6 +51,13 @@
 piece and press Create app again, and the result updates for everyone who opens this page - nobody has
 to install anything.</p>
 
+<h2>Your app's name</h2>
+<p class="small">This becomes the app's own name on the phone. Nothing of anyone else's is used.</p>
+<div class="row">
+  <input id="appname" type="text" maxlength="40" aria-label="Your app's name"
+         placeholder="My app" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #8886;min-width:240px">
+</div>
+
 <h2>Your code, piece by piece</h2>
 <div id="pieces" aria-live="off"></div>
 <div class="row">
@@ -203,6 +210,12 @@ to install anything.</p>
 
   // ---- Run: a full preview page of its own, which follows every change as it is typed ----
   var previewWindow = null;
+  // The visitor's own name for their app: the build uses it for the package and the label.
+  function appNameNow() {
+    var box = document.getElementById("appname");
+    var name = box ? box.value.trim() : "";
+    return name || "My app";
+  }
   var pushTimer = null;
 
   // Where the build service lives. Filled in once the Worker is deployed; empty means the button
@@ -241,12 +254,12 @@ to install anything.</p>
       "aria-valuenow=\"0\" aria-label=\"build progress\" style=\"display:none\">" +
       "<div id=\"fill\"></div></div>" +
       "<p id=\"stage\" role=\"status\" aria-live=\"polite\">Not built yet.</p>" +
-      "<p class=\"small\">No account needed. The APK is built on GitHub's machines, signed with a " +
-      "debug key, and this button gives you the file when it is ready. Or add this page to your home " +
-      "screen and skip the build altogether.</p>" +
+      "<p class=\"small\">No account needed. The APK is built on GitHub's machines from your code, " +
+      "named after your app, and signed with a debug key so you can try it. It is deleted after 24 " +
+      "hours. Or add this page to your home screen and skip the build altogether.</p>" +
       "</div>" +
-      "<script>var pastedCode='';var buildId='';var timer=null;" +
-      "window.setCode=function(code){pastedCode=code;};" +
+      "<script>var pastedCode='';var appName='My app';var buildId='';var timer=null;" +
+      "window.setCode=function(code,name){pastedCode=code;if(name&&name.trim()){appName=name.trim();}}" +
       "function say(text){document.getElementById('stage').textContent=text;}" +
       "function paint(percent,stage){var bar=document.getElementById('bar');" +
       "var fill=document.getElementById('fill');bar.style.display='block';" +
@@ -266,7 +279,7 @@ to install anything.</p>
       "if(!pastedCode.trim()){say('There is nothing to build yet.');return;}" +
       "this.disabled=true;say('Sending your code to be built.');" +
       "fetch(API+'/build',{method:'POST',headers:{'Content-Type':'application/json'}," +
-      "body:JSON.stringify({code:pastedCode})}).then(function(r){return r.json();})" +
+      "body:JSON.stringify({code:pastedCode,name:appName})}).then(function(r){return r.json();})" +
       ".then(function(j){if(j.error){say(j.error);document.getElementById('apk').disabled=false;return;}" +
       "buildId=j.buildId;paint(1,'Queued');timer=setInterval(poll,2000);})" +
       ".catch(function(){say('Could not reach the build service.');" +
@@ -299,7 +312,10 @@ to install anything.</p>
     if (empty) empty.style.display = "none";
     frame.style.display = "block";
     frame.setAttribute("srcdoc", doc);
-    if (typeof previewWindow.setCode === "function") previewWindow.setCode(combined());
+    if (typeof previewWindow.setCode === "function") {
+      var nameBox = document.getElementById("appname");
+      previewWindow.setCode(combined(), nameBox ? nameBox.value : "");
+    }
     if (note) {
       note.textContent = "This is your app, running live. It was built from " +
         pieces.querySelectorAll("textarea").length + " box(es), " + combined().length +
@@ -330,6 +346,8 @@ to install anything.</p>
 
   // Any typing in any box updates the preview page, with no button to press.
   pieces.addEventListener("input", schedulePreview);
+  var nameBox = document.getElementById("appname");
+  if (nameBox) nameBox.addEventListener("input", schedulePreview);
   document.getElementById("download").addEventListener("click", download);
 
   document.getElementById("clear").addEventListener("click", function () {
