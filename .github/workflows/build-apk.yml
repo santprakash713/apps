@@ -1,6 +1,11 @@
 name: Build WebView APK
 run-name: build-${{ github.event.client_payload.buildId || inputs.buildId }}
 
+# What this does: takes HTML a visitor pasted on the App Creator page, wraps it in a small Android
+# WebView app named by that visitor, builds and signs it, and publishes the APK as a release asset.
+# The pasted code is never written to a log, never echoed, and never stored in the repository.
+# Every build is deleted after 24 hours by the sweep below and by cleanup-builds.yml.
+
 on:
   repository_dispatch:
     types: [build-apk]
@@ -10,6 +15,10 @@ on:
         description: "build id"
         required: true
         default: "manual-test"
+      appName:
+        description: "the name the visitor gave their app"
+        required: true
+        default: "My app"
       code:
         description: "the pasted HTML, base64 encoded"
         required: true
@@ -24,9 +33,15 @@ jobs:
     env:
       BUILD_ID: ${{ github.event.client_payload.buildId || inputs.buildId }}
       APP_CODE: ${{ github.event.client_payload.code || inputs.code }}
+      APP_NAME: ${{ github.event.client_payload.appName || inputs.appName }}
     steps:
       - name: Queued
         run: echo "build $BUILD_ID starting"
+
+      - name: Hiding the pasted code from the log
+        run: |
+          echo "::add-mask::$APP_CODE"
+          echo "::add-mask::$APP_NAME"
 
       - name: Setting up Java
         uses: actions/setup-java@v4
@@ -42,8 +57,17 @@ jobs:
       - name: Writing the app project
         run: |
           set -e
+          # The app belongs to whoever pasted the code: its package and its label come from their
+          # name for it, never from anything of the owner's.
+          SLUG="$(printf '%s' "$APP_NAME" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9' | cut -c1-24)"
+          if [ -z "$SLUG" ]; then SLUG="app"; fi
+          PKG="com.pasted.$SLUG"
+          LABEL="$(printf '%s' "$APP_NAME" | tr -d '"\\' | cut -c1-40)"
+          if [ -z "$LABEL" ]; then LABEL="Pasted app"; fi
+          echo "PACKAGE=$PKG" >> "$GITHUB_ENV"
+          echo "LABEL=$LABEL" >> "$GITHUB_ENV"
           P="$RUNNER_TEMP/app"
-          mkdir -p "$P/app/src/main/java/com/sant/webapp" "$P/app/src/main/assets" "$P/app/src/main/res/values"
+          mkdir -p "$P/app/src/main/java/com/pasted/$SLUG" "$P/app/src/main/assets" "$P/app/src/main/res/values"
           cat > "$P/settings.gradle" <<'GRADLE'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -53,13 +77,13 @@ jobs:
           cat > "$P/build.gradle" <<'GRADLE'
           plugins { id "com.android.application" version "8.5.2" apply false }
           GRADLE
-          cat > "$P/app/build.gradle" <<'GRADLE'
+          cat > "$P/app/build.gradle" <<GRADLE
           plugins { id "com.android.application" }
           android {
-              namespace "com.sant.webapp"
+              namespace "$PKG"
               compileSdk 34
               defaultConfig {
-                  applicationId "com.sant.webapp"
+                  applicationId "$PKG"
                   minSdk 24
                   targetSdk 34
                   versionCode 1
@@ -74,10 +98,14 @@ jobs:
               }
           }
           GRADLE
-          cat > "$P/app/src/main/AndroidManifest.xml" <<'XML'
+          cat > "$P/app/src/main/res/values/strings.xml" <<XML
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources><string name="app_name">$LABEL</string></resources>
+          XML
+          cat > "$P/app/src/main/AndroidManifest.xml" <<XML
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <application android:label="Pasted App" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+              <application android:label="@string/app_name" android:theme="@android:style/Theme.Material.Light.NoActionBar">
                   <activity android:name=".MainActivity" android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
@@ -87,8 +115,8 @@ jobs:
               </application>
           </manifest>
           XML
-          cat > "$P/app/src/main/java/com/sant/webapp/MainActivity.java" <<'JAVA'
-          package com.sant.webapp;
+          cat > "$P/app/src/main/java/com/pasted/$SLUG/MainActivity.java" <<JAVA
+          package $PKG;
 
           import android.app.Activity;
           import android.os.Bundle;
@@ -120,19 +148,21 @@ jobs:
               }
           }
           JAVA
-          echo "$APP_CODE" | base64 -d > "$P/app/src/main/assets/index.html"
-          echo "wrote project, index.html is $(wc -c < "$P/app/src/main/assets/index.html") bytes"
+          # The code goes straight from the event into the app's assets. It is never printed, and the
+          # temporary project is deleted with the runner when the job ends.
+          printf '%s' "$APP_CODE" | base64 -d > "$P/app/src/main/assets/index.html"
+          echo "project written for $PKG, code is $(wc -c < "$P/app/src/main/assets/index.html") bytes"
 
       - name: Building
-        run: gradle -p "$RUNNER_TEMP/app" assembleDebug --no-daemon --console=plain
+        run: gradle -p "$RUNNER_TEMP/app" assembleDebug --no-daemon --console=plain -q
 
       - name: Signing and checking
         run: |
           set -e
           APK="$RUNNER_TEMP/app/app/build/outputs/apk/debug/app-debug.apk"
-          ls -l "$APK"
           BT="$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)"
-          "$BT/apksigner" verify --print-certs "$APK"
+          "$BT/apksigner" verify "$APK"
+          "$BT/aapt" dump badging "$APK" | head -1
           cp "$APK" "$RUNNER_TEMP/app-creator-$BUILD_ID.apk"
 
       - name: Uploading
@@ -142,10 +172,21 @@ jobs:
           set -e
           gh release create "build-$BUILD_ID" "$RUNNER_TEMP/app-creator-$BUILD_ID.apk" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Pasted app $BUILD_ID" \
-            --notes "Built from the App Creator page. Signed with a debug key." \
+            --title "App built by a visitor: $LABEL" \
+            --notes "Built by a visitor on the App Creator page from code they pasted. Not an app by the repository owner. Signed with the Android debug key, so it is for trying out, not for publishing. This build is deleted after 24 hours." \
             --latest=false
-          echo "asset https://github.com/$GITHUB_REPOSITORY/releases/download/build-$BUILD_ID/app-creator-$BUILD_ID.apk"
+          echo "published build-$BUILD_ID"
+
+      - name: Clearing this build after a day
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Anything older than a day goes, including this one, so nothing piles up in the repository.
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate \
+            --jq '.[] | select(.tag_name | startswith("build-")) | select((.created_at | fromdate) < (now - 86400)) | .id' \
+            | while read -r id; do
+                gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" || true
+              done
 
       - name: Done
         run: echo "build $BUILD_ID finished"
