@@ -205,6 +205,10 @@ to install anything.</p>
   var previewWindow = null;
   var pushTimer = null;
 
+  // Where the build service lives. Filled in once the Worker is deployed; empty means the button
+  // says plainly that it is not set up yet instead of pretending.
+  var BUILD_API = "";
+
   function previewDocument() {
     return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
       "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
@@ -212,15 +216,62 @@ to install anything.</p>
       "<style>html,body{margin:0;height:100%;font-family:system-ui,sans-serif}" +
       "h1{font-size:1.4rem;margin:16px 16px 8px}" +
       ".note{margin:0 16px 12px;font-size:.9rem;opacity:.8}" +
-      "#frame{width:calc(100% - 32px);height:calc(100% - 130px);margin:0 16px 16px;" +
+      "#frame{width:calc(100% - 32px);height:calc(100% - 300px);margin:0 16px 16px;" +
       "border:1px solid #8884;border-radius:10px;background:#fff}" +
-      "#empty{padding:0 16px;opacity:.8}</style></head><body>" +
+      "#empty{padding:0 16px;opacity:.8}" +
+      "#dl{margin:0 16px 20px;padding-top:8px;border-top:1px solid #8884}" +
+      "button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #6666;" +
+      "background:#4a6cf7;color:#fff;min-height:44px;cursor:pointer}" +
+      "button:disabled{opacity:.5}" +
+      "#bar{height:10px;background:#8883;border-radius:6px;overflow:hidden;margin:10px 0}" +
+      "#fill{height:100%;width:0;background:#4a6cf7}" +
+      "#stage{font-size:.95rem;margin:6px 0}" +
+      "a.dl{display:inline-block;margin-top:10px;padding:12px 16px;border-radius:10px;" +
+      "background:#16a34a;color:#fff;text-decoration:none;font-weight:600}" +
+      ".small{font-size:.88rem;opacity:.8;margin-top:10px}</style></head><body>" +
       "<h1>Preview</h1>" +
       "<p class=\"note\" id=\"note\">This is your app, running live. Every change you make in the " +
       "other page shows here straight away.</p>" +
       "<div id=\"empty\">Nothing has been pasted yet.</div>" +
       "<iframe id=\"frame\" title=\"Your app preview\" sandbox=\"allow-scripts allow-forms " +
       "allow-modals allow-popups allow-downloads\" style=\"display:none\"></iframe>" +
+      "<div id=\"dl\">" +
+      "<button type=\"button\" id=\"apk\">Download APK</button>" +
+      "<div id=\"bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" " +
+      "aria-valuenow=\"0\" aria-label=\"build progress\" style=\"display:none\">" +
+      "<div id=\"fill\"></div></div>" +
+      "<p id=\"stage\" role=\"status\" aria-live=\"polite\">Not built yet.</p>" +
+      "<p class=\"small\">No account needed. The APK is built on GitHub's machines, signed with a " +
+      "debug key, and this button gives you the file when it is ready. Or add this page to your home " +
+      "screen and skip the build altogether.</p>" +
+      "</div>" +
+      "<script>var pastedCode='';var buildId='';var timer=null;" +
+      "window.setCode=function(code){pastedCode=code;};" +
+      "function say(text){document.getElementById('stage').textContent=text;}" +
+      "function paint(percent,stage){var bar=document.getElementById('bar');" +
+      "var fill=document.getElementById('fill');bar.style.display='block';" +
+      "bar.setAttribute('aria-valuenow',String(percent));fill.style.width=percent+'%';" +
+      "say(stage+', '+percent+' percent.');}" +
+      "function poll(){fetch(API+'/status?id='+encodeURIComponent(buildId)).then(function(r){return r.json();})" +
+      ".then(function(s){if(s.error&&s.percent===undefined){say(s.error);return;}" +
+      "paint(s.percent||0,s.stage||'Working');" +
+      "if(s.percent>=100&&s.url){clearInterval(timer);document.getElementById('apk').disabled=false;" +
+      "var a=document.createElement('a');a.className='dl';a.href=s.url;a.textContent='Download the APK';" +
+      "document.getElementById('stage').appendChild(document.createElement('br'));" +
+      "document.getElementById('stage').appendChild(a);say('Done. The APK is ready.');}" +
+      "}).catch(function(){say('Could not reach the build service. Trying again.');});}" +
+      "var API=" + JSON.stringify(BUILD_API) + ";" +
+      "document.getElementById('apk').addEventListener('click',function(){" +
+      "if(!API){say('The build service is not set up yet.');return;}" +
+      "if(!pastedCode.trim()){say('There is nothing to build yet.');return;}" +
+      "this.disabled=true;say('Sending your code to be built.');" +
+      "fetch(API+'/build',{method:'POST',headers:{'Content-Type':'application/json'}," +
+      "body:JSON.stringify({code:pastedCode})}).then(function(r){return r.json();})" +
+      ".then(function(j){if(j.error){say(j.error);document.getElementById('apk').disabled=false;return;}" +
+      "buildId=j.buildId;paint(1,'Queued');timer=setInterval(poll,2000);})" +
+      ".catch(function(){say('Could not reach the build service.');" +
+      "document.getElementById('apk').disabled=false;});});" +
+      "<\/script>" +
       "</body></html>";
   }
 
@@ -248,6 +299,7 @@ to install anything.</p>
     if (empty) empty.style.display = "none";
     frame.style.display = "block";
     frame.setAttribute("srcdoc", doc);
+    if (typeof previewWindow.setCode === "function") previewWindow.setCode(combined());
     if (note) {
       note.textContent = "This is your app, running live. It was built from " +
         pieces.querySelectorAll("textarea").length + " box(es), " + combined().length +
