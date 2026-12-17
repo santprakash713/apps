@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Creator - paste HTML, get a running app</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    margin: 0 auto; max-width: 900px; padding: 20px 16px 60px; line-height: 1.5;
+  }
+  h1 { font-size: 1.7rem; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p.lead { font-size: 1.05rem; margin: 0 0 4px; }
+  .small { font-size: .92rem; opacity: .85; }
+  .piece { border: 1px solid #8884; border-radius: 10px; padding: 10px; margin: 12px 0; }
+  .piece header { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .piece .label { font-weight: 600; }
+  textarea {
+    width: 100%; box-sizing: border-box; min-height: 120px; margin-top: 8px; padding: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .95rem;
+    border: 1px solid #8886; border-radius: 8px; resize: vertical;
+  }
+  button {
+    font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid #6666;
+    background: #4a6cf7; color: #fff; cursor: pointer; min-height: 44px;
+  }
+  button.secondary { background: #6b7280; }
+  button.ghost { background: transparent; color: inherit; border-color: #8886; }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+  #output { margin-top: 12px; }
+  iframe {
+    width: 100%; min-height: 420px; border: 1px solid #8884; border-radius: 10px; background: #fff;
+  }
+  .status { margin-left: auto; font-size: .92rem; opacity: .9; }
+  .ad-slot {
+    border: 1px dashed #8888; border-radius: 10px; padding: 14px; margin: 18px 0;
+    text-align: center; font-size: .9rem; opacity: .8;
+  }
+  .ad-slot:empty::before { content: "Ad slot (reserved, not active yet)"; }
+  footer { margin-top: 40px; font-size: .88rem; opacity: .8; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>App Creator</h1>
+<p class="lead">Paste your HTML in pieces. It runs right here, in this page, and it updates the moment you type.</p>
+<p class="small" id="made-by">Made by Sant Prakash.</p>
+<p class="small">This page is the structure; the code is yours. Whatever you paste is what runs. Change a
+piece and press Create app again, and the result updates for everyone who opens this page - nobody has
+to install anything.</p>
+
+<h2>Your app's name</h2>
+<p class="small">This becomes the app's own name on the phone. Nothing of anyone else's is used.</p>
+<div class="row">
+  <input id="appname" type="text" maxlength="40" aria-label="Your app's name"
+         placeholder="My app" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #8886;min-width:240px">
+</div>
+
+<h2>Your code, piece by piece</h2>
+<div id="pieces" aria-live="off"></div>
+<div class="row">
+  <button type="button" id="add">Add another box</button>
+  <button type="button" class="ghost" id="clear">Clear all boxes</button>
+</div>
+
+<div class="row">
+  <button type="button" id="create">Create app</button>
+  <button type="button" id="run">Run</button>
+  <span class="status" id="status" role="status" aria-live="polite"></span>
+</div>
+
+<div class="ad-slot" id="ad-slot" aria-label="advertisement slot"></div>
+
+<h2>Your app</h2>
+<p class="small" id="output-note">Nothing has been created yet. Paste some HTML above and press Create app.</p>
+<div id="output"></div>
+
+<h2>Your apps</h2>
+<p class="small">Every app you make is kept in this browser, on this device. Another phone or computer
+will not see them, and clearing this browser's data removes them.</p>
+<p class="small" id="apps-status" role="status" aria-live="polite"></p>
+<div id="apps"></div>
+
+<footer>
+  <h2 id="contact-heading">Contact us</h2>
+  <p class="small">These are Sant Prakash's own links, the same ones inside Accessible Games.</p>
+  <p><button type="button" id="contact-toggle" aria-expanded="false" aria-controls="contact-links">Contact us</button></p>
+  <p class="small" id="contact-status" role="status" aria-live="polite"></p>
+  <ul id="contact-links" hidden>
+    <li><a href="https://whatsapp.com/channel/0029Vb5yEeNEquiT0ZzCjl04" target="_blank" rel="noopener">Join My WhatsApp Channel</a></li>
+    <li><a href="https://chat.whatsapp.com/HPYRo2BzQK8Ecj1kmWSBpK" target="_blank" rel="noopener">Join My WhatsApp Group</a></li>
+    <li><a href="https://t.me/Earthoftechnologyfortheblind" target="_blank" rel="noopener">Join My Telegram Channel</a></li>
+    <li><a href="https://t.me/Earthoftechnologyfortheblind77" target="_blank" rel="noopener">Join My Telegram Group</a></li>
+    <li><a href="https://www.youtube.com/@Earthoftechnologyfortheblind77" target="_blank" rel="noopener">Subscribe to My YouTube Channel</a></li>
+    <li><a href="https://wa.me/919236927156" target="_blank" rel="noopener">Contact Creator on WhatsApp, +91 92369 27156</a></li>
+  </ul>
+  <p>App Creator is made by Sant Prakash. One file, no build step, no install: everything runs in your own browser.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var pieces = document.getElementById("pieces");
+  var statusEl = document.getElementById("status");
+  var output = document.getElementById("output");
+  var outputNote = document.getElementById("output-note");
+  var nextId = 0;
+
+  function say(text) {
+    statusEl.textContent = text;
+  }
+
+  function addBox(text, focusIt) {
+    nextId += 1;
+    var box = document.createElement("section");
+    box.className = "piece";
+
+    var head = document.createElement("header");
+    var label = document.createElement("span");
+    label.className = "label";
+    label.textContent = "Piece " + nextId;
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "ghost";
+    remove.textContent = "Remove this box";
+    remove.setAttribute("aria-label", "Remove piece " + nextId);
+    remove.addEventListener("click", function () {
+      box.parentNode.removeChild(box);
+      relabel();
+      say("Box removed.");
+    });
+    head.appendChild(label);
+    head.appendChild(remove);
+
+    var area = document.createElement("textarea");
+    area.value = text || "";
+    area.spellcheck = false;
+    area.setAttribute("aria-label", "HTML for piece " + nextId);
+    area.placeholder = "<p>Hello from piece " + nextId + "</p>";
+
+    box.appendChild(head);
+    box.appendChild(area);
+    pieces.appendChild(box);
+    relabel();
+    if (focusIt) area.focus();
+    return area;
+  }
+
+  function relabel() {
+    var all = pieces.querySelectorAll("textarea");
+    for (var i = 0; i < all.length; i++) {
+      var box = all[i].closest(".piece");
+      var label = box.querySelector(".label");
+      if (label) label.textContent = "Piece " + (i + 1);
+      all[i].setAttribute("aria-label", "HTML for piece " + (i + 1));
+    }
+  }
+
+  function combined() {
+    var all = pieces.querySelectorAll("textarea");
+    var out = [];
+    for (var i = 0; i < all.length; i++) out.push(all[i].value);
+    return out.join("\n");
+  }
+
+  function looksLikeFullDocument(code) {
+    return /<html[\s>]/i.test(code) || /<!doctype/i.test(code);
+  }
+
+  function create(quiet) {
+    var code = combined();
+    if (!code.trim()) {
+      if (!quiet) say("There is nothing to run yet. Paste some HTML in a box first.");
+      outputNote.textContent = "Nothing has been created yet. Paste some HTML above and press Create app.";
+      return;
+    }
+    var doc;
+    if (looksLikeFullDocument(code)) {
+      doc = code;
+    } else {
+      doc = "<!DOCTYPE html><html><head><meta charset=\"utf-8\">" +
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+            "<style>body{font-family:system-ui,sans-serif;margin:16px}</style></head><body>" +
+            code + "</body></html>";
+    }
+    var frame = document.createElement("iframe");
+    frame.setAttribute("title", "Your app");
+    frame.setAttribute("sandbox", "allow-scripts allow-forms allow-modals allow-popups allow-downloads");
+    frame.srcdoc = doc;
+    output.innerHTML = "";
+    output.appendChild(frame);
+    outputNote.textContent = "Your app is running below. It was built from " +
+      pieces.querySelectorAll("textarea").length + " box(es), " + code.length + " characters.";
+    if (!quiet) say("Created. Your app is running below.");
+  }
+
+  document.getElementById("add").addEventListener("click", function () {
+    addBox("", true);
+    say("Box added. Piece " + pieces.querySelectorAll("textarea").length + ".");
+  });
+
+  document.getElementById("create").addEventListener("click", create);
+
+  // ---- The apps made so far, kept in this browser on this device ----
+  var STORE_KEY = "appCreator.apps.v1";
+  var appsEl = document.getElementById("apps");
+  var appsStatus = document.getElementById("apps-status");
+  var currentId = null;
+
+  function loadApps() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Object.prototype.toString.call(list) === "[object Array]" ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveApps(list) {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(list));
+    } catch (e) {
+      if (appsStatus) appsStatus.textContent = "This browser will not keep the list, so these apps last only until the page closes.";
+    }
+  }
+
+  function piecesNow() {
+    var all = pieces.querySelectorAll("textarea");
+    var out = [];
+    for (var i = 0; i < all.length; i++) out.push(all[i].value);
+    return out;
+  }
+
+  function nameForList() {
+    var box = document.getElementById("appname");
+    var name = box ? box.value.trim() : "";
+    return name || "Untitled app";
+  }
+
+  function whenText(ms) {
+    var d = new Date(ms);
+    var today = new Date();
+    var hh = d.getHours(), mm = d.getMinutes();
+    var time = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+    if (d.getDate() === today.getDate() && d.getMonth() === today.getMonth()
+        && d.getFullYear() === today.getFullYear()) return time;
+    return d.getDate() + "/" + (d.getMonth() + 1) + " at " + time;
+  }
+
+  // Keeps what is in the boxes right now as one app in the list: the app that is open is updated,
+  // and anything typed with no app open becomes a new one.
+  function remember() {
+    var bits = piecesNow();
+    var code = bits.join("\n");
+    if (!code.trim() && nameForList() === "Untitled app") return;
+    var list = loadApps();
+    var entry = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === currentId) entry = list[i];
+    var made = false;
+    if (!entry) {
+      currentId = "a" + (new Date().getTime());
+      entry = { id: currentId, name: "", pieces: [], updated: 0 };
+      list.push(entry);
+      made = true;
+    }
+    entry.name = nameForList();
+    entry.pieces = bits;
+    entry.updated = new Date().getTime();
+    list.sort(function (a, b) { return b.updated - a.updated; });
+    saveApps(list);
+    paintApps(list);
+    if (made && appsStatus) {
+      appsStatus.textContent = "Saved. Your apps are listed below, " + list.length + " so far.";
+    }
+  }
+
+  var appsSignature = "";
+
+  function paintApps(list) {
+    if (!appsEl) return;
+    if (!list) list = loadApps();
+    var signature = "";
+    for (var k = 0; k < list.length; k++) signature += list[k].id + "|" + list[k].name + ";";
+    if (signature === appsSignature) return;
+    appsSignature = signature;
+    appsEl.innerHTML = "";
+    if (!list.length) {
+      var empty = document.createElement("p");
+      empty.className = "small";
+      empty.textContent = "No apps yet. Whatever you write in a box is kept here by itself.";
+      appsEl.appendChild(empty);
+      return;
+    }
+    var ul = document.createElement("ul");
+    for (var i = 0; i < list.length; i++) {
+      (function (app) {
+        var li = document.createElement("li");
+        var open = document.createElement("button");
+        open.type = "button";
+        open.className = "ghost";
+        open.textContent = "Open " + app.name;
+        open.setAttribute("aria-label", "Open " + app.name + ", last changed at " + whenText(app.updated));
+        open.addEventListener("click", function () { openApp(app.id); });
+        li.appendChild(open);
+        li.appendChild(document.createTextNode(" "));
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "ghost";
+        del.textContent = "Delete";
+        del.setAttribute("aria-label", "Delete " + app.name);
+        del.addEventListener("click", function () { removeApp(app.id, app.name); });
+        li.appendChild(del);
+        ul.appendChild(li);
+      })(list[i]);
+    }
+    appsEl.appendChild(ul);
+  }
+
+  function openApp(id) {
+    var list = loadApps();
+    var entry = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) entry = list[i];
+    if (!entry) {
+      if (appsStatus) appsStatus.textContent = "That app is not there any more.";
+      return;
+    }
+    pieces.innerHTML = "";
+    nextId = 0;
+    var bits = entry.pieces && entry.pieces.length ? entry.pieces : [""];
+    for (var j = 0; j < bits.length; j++) addBox(bits[j], false);
+    var box = document.getElementById("appname");
+    if (box) box.value = entry.name === "Untitled app" ? "" : entry.name;
+    currentId = entry.id;
+    create(true);
+    pushPreview();
+    var firstBox = pieces.querySelector("textarea");
+    if (firstBox) firstBox.focus();
+    if (appsStatus) {
+      appsStatus.textContent = "Opened " + entry.name + ". " + bits.length
+        + (bits.length === 1 ? " box is" : " boxes are")
+        + " ready to edit, and every change runs at once.";
+    }
+  }
+
+  function removeApp(id, name) {
+    var list = loadApps();
+    var keep = [];
+    for (var i = 0; i < list.length; i++) if (list[i].id !== id) keep.push(list[i]);
+    saveApps(keep);
+    if (currentId === id) currentId = null;
+    paintApps(keep);
+    if (appsStatus) {
+      appsStatus.textContent = "Deleted " + name + ". " + keep.length
+        + (keep.length === 1 ? " app is" : " apps are") + " left.";
+    }
+    var next = appsEl ? appsEl.querySelector("button") : null;
+    if (next) next.focus();
+    else {
+      var addBtn = document.getElementById("add");
+      if (addBtn) addBtn.focus();
+    }
+  }
+
+  // ---- Run: a full preview page of its own, which follows every change as it is typed ----
+  var previewWindow = null;
+  // The visitor's own name for their app: the build uses it for the package and the label.
+  function appNameNow() {
+    var box = document.getElementById("appname");
+    var name = box ? box.value.trim() : "";
+    return name || "My app";
+  }
+  var pushTimer = null;
+
+  // Where the build service lives. Filled in once the Worker is deployed; empty means the button
+  // says plainly that it is not set up yet instead of pretending.
+  var BUILD_API = "";
+
+  function previewDocument() {
+    return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "<title>Preview</title>" +
+      "<style>html,body{margin:0;height:100%;font-family:system-ui,sans-serif}" +
+      "h1{font-size:1.4rem;margin:16px 16px 8px}" +
+      ".note{margin:0 16px 12px;font-size:.9rem;opacity:.8}" +
+      "#frame{width:calc(100% - 32px);height:calc(100% - 300px);margin:0 16px 16px;" +
+      "border:1px solid #8884;border-radius:10px;background:#fff}" +
+      "#empty{padding:0 16px;opacity:.8}" +
+      "#dl{margin:0 16px 20px;padding-top:8px;border-top:1px solid #8884}" +
+      "button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #6666;" +
+      "background:#4a6cf7;color:#fff;min-height:44px;cursor:pointer}" +
+      "button:disabled{opacity:.5}" +
+      "#bar{height:10px;background:#8883;border-radius:6px;overflow:hidden;margin:10px 0}" +
+      "#fill{height:100%;width:0;background:#4a6cf7}" +
+      "#stage{font-size:.95rem;margin:6px 0}" +
+      "a.dl{display:inline-block;margin-top:10px;padding:12px 16px;border-radius:10px;" +
+      "background:#16a34a;color:#fff;text-decoration:none;font-weight:600}" +
+      ".small{font-size:.88rem;opacity:.8;margin-top:10px}</style></head><body>" +
+      "<h1>Preview</h1>" +
+      "<p class=\"note\" id=\"note\">This is your app, running live. Every change you make in the " +
+      "other page shows here straight away.</p>" +
+      "<div id=\"empty\">Nothing has been pasted yet.</div>" +
+      "<iframe id=\"frame\" title=\"Your app preview\" sandbox=\"allow-scripts allow-forms " +
+      "allow-modals allow-popups allow-downloads\" style=\"display:none\"></iframe>" +
+      "<div id=\"dl\">" +
+      "<button type=\"button\" id=\"apk\">Download APK</button>" +
+      "<div id=\"bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" " +
+      "aria-valuenow=\"0\" aria-label=\"build progress\" style=\"display:none\">" +
+      "<div id=\"fill\"></div></div>" +
+      "<p id=\"stage\" role=\"status\" aria-live=\"polite\">Not built yet.</p>" +
+      "<p class=\"small\">No account needed. The APK is built on GitHub's machines from your code, " +
+      "named after your app, and signed with a debug key so you can try it. It is deleted after 24 " +
+      "hours. Or add this page to your home screen and skip the build altogether.</p>" +
+      "</div>" +
+      "<script>var pastedCode='';var appName='My app';var buildId='';var timer=null;" +
+      "window.setCode=function(code,name){pastedCode=code;if(name&&name.trim()){appName=name.trim();}}" +
+      "function say(text){document.getElementById('stage').textContent=text;}" +
+      "function paint(percent,stage){var bar=document.getElementById('bar');" +
+      "var fill=document.getElementById('fill');bar.style.display='block';" +
+      "bar.setAttribute('aria-valuenow',String(percent));fill.style.width=percent+'%';" +
+      "say(stage+', '+percent+' percent.');}" +
+      "function poll(){fetch(API+'/status?id='+encodeURIComponent(buildId)).then(function(r){return r.json();})" +
+      ".then(function(s){if(s.error&&s.percent===undefined){say(s.error);return;}" +
+      "paint(s.percent||0,s.stage||'Working');" +
+      "if(s.percent>=100&&s.url){clearInterval(timer);document.getElementById('apk').disabled=false;" +
+      "var a=document.createElement('a');a.className='dl';a.href=s.url;a.textContent='Download the APK';" +
+      "document.getElementById('stage').appendChild(document.createElement('br'));" +
+      "document.getElementById('stage').appendChild(a);say('Done. The APK is ready.');}" +
+      "}).catch(function(){say('Could not reach the build service. Trying again.');});}" +
+      "var API=" + JSON.stringify(BUILD_API) + ";" +
+      "document.getElementById('apk').addEventListener('click',function(){" +
+      "if(!API){say('The build service is not set up yet.');return;}" +
+      "if(!pastedCode.trim()){say('There is nothing to build yet.');return;}" +
+      "this.disabled=true;say('Sending your code to be built.');" +
+      "fetch(API+'/build',{method:'POST',headers:{'Content-Type':'application/json'}," +
+      "body:JSON.stringify({code:pastedCode,name:appName})}).then(function(r){return r.json();})" +
+      ".then(function(j){if(j.error){say(j.error);document.getElementById('apk').disabled=false;return;}" +
+      "buildId=j.buildId;paint(1,'Queued');timer=setInterval(poll,2000);})" +
+      ".catch(function(){say('Could not reach the build service.');" +
+      "document.getElementById('apk').disabled=false;});});" +
+      "<\/script>" +
+      "</body></html>";
+  }
+
+  function buildDocument(code) {
+    if (!code.trim()) return "";
+    if (looksLikeFullDocument(code)) return code;
+    return "<!DOCTYPE html><html><head><meta charset=\"utf-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "<style>body{font-family:system-ui,sans-serif;margin:16px}</style></head><body>" +
+      code + "</body></html>";
+  }
+
+  function pushPreview() {
+    if (!previewWindow || previewWindow.closed) return;
+    var frame = previewWindow.document.getElementById("frame");
+    var empty = previewWindow.document.getElementById("empty");
+    var note = previewWindow.document.getElementById("note");
+    if (!frame) return;
+    var doc = buildDocument(combined());
+    if (!doc) {
+      frame.style.display = "none";
+      if (empty) { empty.style.display = "block"; empty.textContent = "Nothing has been pasted yet."; }
+      return;
+    }
+    if (empty) empty.style.display = "none";
+    frame.style.display = "block";
+    frame.setAttribute("srcdoc", doc);
+    if (typeof previewWindow.setCode === "function") {
+      var nameBox = document.getElementById("appname");
+      previewWindow.setCode(combined(), nameBox ? nameBox.value : "");
+    }
+    if (note) {
+      note.textContent = "This is your app, running live. It was built from " +
+        pieces.querySelectorAll("textarea").length + " box(es), " + combined().length +
+        " characters, and it updates as you type.";
+    }
+  }
+
+  // One debounce for everything a keystroke should cause: the preview page follows, the app runs
+  // again in this page, and what is in the boxes is kept in the list. All of it is silent, so
+  // nothing talks over him while he types.
+  function schedulePreview() {
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () {
+      pushPreview();
+      create(true);
+      remember();
+    }, 400);
+  }
+
+  function run() {
+    var win = window.open("", "_blank");
+    if (!win) {
+      say("The browser blocked the new page. Allow pop-ups for this site, or use Create app below.");
+      return;
+    }
+    previewWindow = win;
+    win.document.open();
+    win.document.write(previewDocument());
+    win.document.close();
+    pushPreview();
+    say("Preview opened in a new page. It follows every change you make.");
+  }
+
+  document.getElementById("run").addEventListener("click", run);
+
+  // Any typing in any box updates the preview page, with no button to press.
+  pieces.addEventListener("input", schedulePreview);
+  var nameBox = document.getElementById("appname");
+  if (nameBox) nameBox.addEventListener("input", schedulePreview);
+
+  document.getElementById("clear").addEventListener("click", function () {
+    pieces.innerHTML = "";
+    nextId = 0;
+    output.innerHTML = "";
+    outputNote.textContent = "Nothing has been created yet. Paste some HTML above and press Create app.";
+    currentId = null;
+    var nameBoxClear = document.getElementById("appname");
+    if (nameBoxClear) nameBoxClear.value = "";
+    addBox("", true);
+    say("Cleared. One empty box is ready and the name is empty too. Anything you type now becomes a new app in the list.");
+  });
+
+  // Contact us: the links stay out of the way until they are asked for, and opening them says
+  // what is there and puts the cursor on the first one.
+  var contactToggle = document.getElementById("contact-toggle");
+  var contactLinks = document.getElementById("contact-links");
+  var contactStatus = document.getElementById("contact-status");
+  if (contactToggle && contactLinks) {
+    contactToggle.addEventListener("click", function () {
+      var opening = contactLinks.hasAttribute("hidden");
+      if (opening) contactLinks.removeAttribute("hidden");
+      else contactLinks.setAttribute("hidden", "");
+      contactToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+      if (opening) {
+        contactStatus.textContent = "Six links are open below: Join My WhatsApp Channel, Join My "
+          + "WhatsApp Group, Join My Telegram Channel, Join My Telegram Group, Subscribe to My "
+          + "YouTube Channel, and Contact Creator on WhatsApp.";
+        var first = contactLinks.querySelector("a");
+        if (first) first.focus();
+      } else {
+        contactStatus.textContent = "The links are closed again.";
+        contactToggle.focus();
+      }
+    });
+  }
+
+  addBox("", false);
+  paintApps();
+})();
+</script>
+</body>
+</html>
