@@ -1,0 +1,151 @@
+name: Build WebView APK
+run-name: build-${{ github.event.client_payload.buildId || inputs.buildId }}
+
+on:
+  repository_dispatch:
+    types: [build-apk]
+  workflow_dispatch:
+    inputs:
+      buildId:
+        description: "build id"
+        required: true
+        default: "manual-test"
+      code:
+        description: "the pasted HTML, base64 encoded"
+        required: true
+        default: "PGgxPkhlbGxvPC9oMT4="
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BUILD_ID: ${{ github.event.client_payload.buildId || inputs.buildId }}
+      APP_CODE: ${{ github.event.client_payload.code || inputs.code }}
+    steps:
+      - name: Queued
+        run: echo "build $BUILD_ID starting"
+
+      - name: Setting up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setting up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Writing the app project
+        run: |
+          set -e
+          P="$RUNNER_TEMP/app"
+          mkdir -p "$P/app/src/main/java/com/sant/webapp" "$P/app/src/main/assets" "$P/app/src/main/res/values"
+          cat > "$P/settings.gradle" <<'GRADLE'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "PastedApp"
+          include ":app"
+          GRADLE
+          cat > "$P/build.gradle" <<'GRADLE'
+          plugins { id "com.android.application" version "8.5.2" apply false }
+          GRADLE
+          cat > "$P/app/build.gradle" <<'GRADLE'
+          plugins { id "com.android.application" }
+          android {
+              namespace "com.sant.webapp"
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.sant.webapp"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName "1.0"
+              }
+              buildTypes {
+                  release { minifyEnabled false }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          GRADLE
+          cat > "$P/app/src/main/AndroidManifest.xml" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <application android:label="Pasted App" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                  <activity android:name=".MainActivity" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          XML
+          cat > "$P/app/src/main/java/com/sant/webapp/MainActivity.java" <<'JAVA'
+          package com.sant.webapp;
+
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+
+          public class MainActivity extends Activity {
+              private WebView web;
+
+              @Override
+              protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  web = new WebView(this);
+                  WebSettings settings = web.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setAllowFileAccess(true);
+                  web.loadUrl("file:///android_asset/index.html");
+                  setContentView(web);
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (web != null && web.canGoBack()) {
+                      web.goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
+          }
+          JAVA
+          echo "$APP_CODE" | base64 -d > "$P/app/src/main/assets/index.html"
+          echo "wrote project, index.html is $(wc -c < "$P/app/src/main/assets/index.html") bytes"
+
+      - name: Building
+        run: gradle -p "$RUNNER_TEMP/app" assembleDebug --no-daemon --console=plain
+
+      - name: Signing and checking
+        run: |
+          set -e
+          APK="$RUNNER_TEMP/app/app/build/outputs/apk/debug/app-debug.apk"
+          ls -l "$APK"
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)"
+          "$BT/apksigner" verify --print-certs "$APK"
+          cp "$APK" "$RUNNER_TEMP/app-creator-$BUILD_ID.apk"
+
+      - name: Uploading
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release create "build-$BUILD_ID" "$RUNNER_TEMP/app-creator-$BUILD_ID.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Pasted app $BUILD_ID" \
+            --notes "Built from the App Creator page. Signed with a debug key." \
+            --latest=false
+          echo "asset https://github.com/$GITHUB_REPOSITORY/releases/download/build-$BUILD_ID/app-creator-$BUILD_ID.apk"
+
+      - name: Done
+        run: echo "build $BUILD_ID finished"
