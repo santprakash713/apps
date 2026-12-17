@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Creator - paste HTML, get a running app</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    margin: 0 auto; max-width: 900px; padding: 20px 16px 60px; line-height: 1.5;
+  }
+  h1 { font-size: 1.7rem; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p.lead { font-size: 1.05rem; margin: 0 0 4px; }
+  .small { font-size: .92rem; opacity: .85; }
+  .piece { border: 1px solid #8884; border-radius: 10px; padding: 10px; margin: 12px 0; }
+  .piece header { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .piece .label { font-weight: 600; }
+  textarea {
+    width: 100%; box-sizing: border-box; min-height: 120px; margin-top: 8px; padding: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .95rem;
+    border: 1px solid #8886; border-radius: 8px; resize: vertical;
+  }
+  button {
+    font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid #6666;
+    background: #4a6cf7; color: #fff; cursor: pointer; min-height: 44px;
+  }
+  button.secondary { background: #6b7280; }
+  button.ghost { background: transparent; color: inherit; border-color: #8886; }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+  #output { margin-top: 12px; }
+  iframe {
+    width: 100%; min-height: 420px; border: 1px solid #8884; border-radius: 10px; background: #fff;
+  }
+  .status { margin-left: auto; font-size: .92rem; opacity: .9; }
+  .ad-slot {
+    border: 1px dashed #8888; border-radius: 10px; padding: 14px; margin: 18px 0;
+    text-align: center; font-size: .9rem; opacity: .8;
+  }
+  .ad-slot:empty::before { content: "Ad slot (reserved, not active yet)"; }
+  footer { margin-top: 40px; font-size: .88rem; opacity: .8; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>App Creator</h1>
+<p class="lead">Paste your HTML in pieces. Press Create app and it runs right here, in this page.</p>
+<p class="small">This page is the structure; the code is yours. Whatever you paste is what runs. Change a
+piece and press Create app again, and the result updates for everyone who opens this page - nobody has
+to install anything.</p>
+
+<h2>Your code, piece by piece</h2>
+<div id="pieces" aria-live="off"></div>
+<div class="row">
+  <button type="button" id="add">Add another box</button>
+  <button type="button" class="ghost" id="clear">Clear all boxes</button>
+</div>
+
+<div class="row">
+  <button type="button" id="create">Create app</button>
+  <button type="button" class="secondary" id="download">Save the combined file</button>
+  <span class="status" id="status" role="status" aria-live="polite"></span>
+</div>
+
+<div class="ad-slot" id="ad-slot" aria-label="advertisement slot"></div>
+
+<h2>Your app</h2>
+<p class="small" id="output-note">Nothing has been created yet. Paste some HTML above and press Create app.</p>
+<div id="output"></div>
+
+<footer>
+  <p>One file, no build step, no install. Everything runs in your own browser.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var pieces = document.getElementById("pieces");
+  var statusEl = document.getElementById("status");
+  var output = document.getElementById("output");
+  var outputNote = document.getElementById("output-note");
+  var nextId = 0;
+
+  function say(text) {
+    statusEl.textContent = text;
+  }
+
+  function addBox(text, focusIt) {
+    nextId += 1;
+    var box = document.createElement("section");
+    box.className = "piece";
+
+    var head = document.createElement("header");
+    var label = document.createElement("span");
+    label.className = "label";
+    label.textContent = "Piece " + nextId;
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "ghost";
+    remove.textContent = "Remove this box";
+    remove.setAttribute("aria-label", "Remove piece " + nextId);
+    remove.addEventListener("click", function () {
+      box.parentNode.removeChild(box);
+      relabel();
+      say("Box removed.");
+    });
+    head.appendChild(label);
+    head.appendChild(remove);
+
+    var area = document.createElement("textarea");
+    area.value = text || "";
+    area.spellcheck = false;
+    area.setAttribute("aria-label", "HTML for piece " + nextId);
+    area.placeholder = "<p>Hello from piece " + nextId + "</p>";
+
+    box.appendChild(head);
+    box.appendChild(area);
+    pieces.appendChild(box);
+    relabel();
+    if (focusIt) area.focus();
+    return area;
+  }
+
+  function relabel() {
+    var all = pieces.querySelectorAll("textarea");
+    for (var i = 0; i < all.length; i++) {
+      var box = all[i].closest(".piece");
+      var label = box.querySelector(".label");
+      if (label) label.textContent = "Piece " + (i + 1);
+      all[i].setAttribute("aria-label", "HTML for piece " + (i + 1));
+    }
+  }
+
+  function combined() {
+    var all = pieces.querySelectorAll("textarea");
+    var out = [];
+    for (var i = 0; i < all.length; i++) out.push(all[i].value);
+    return out.join("\n");
+  }
+
+  function looksLikeFullDocument(code) {
+    return /<html[\s>]/i.test(code) || /<!doctype/i.test(code);
+  }
+
+  function create() {
+    var code = combined();
+    if (!code.trim()) {
+      say("There is nothing to run yet. Paste some HTML in a box first.");
+      outputNote.textContent = "Nothing has been created yet. Paste some HTML above and press Create app.";
+      return;
+    }
+    var doc;
+    if (looksLikeFullDocument(code)) {
+      doc = code;
+    } else {
+      doc = "<!DOCTYPE html><html><head><meta charset=\"utf-8\">" +
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+            "<style>body{font-family:system-ui,sans-serif;margin:16px}</style></head><body>" +
+            code + "</body></html>";
+    }
+    var frame = document.createElement("iframe");
+    frame.setAttribute("title", "Your app");
+    frame.setAttribute("sandbox", "allow-scripts allow-forms allow-modals allow-popups allow-downloads");
+    frame.srcdoc = doc;
+    output.innerHTML = "";
+    output.appendChild(frame);
+    outputNote.textContent = "Your app is running below. It was built from " +
+      pieces.querySelectorAll("textarea").length + " box(es), " + code.length + " characters.";
+    say("Created. Your app is running below.");
+  }
+
+  function download() {
+    var code = combined();
+    if (!code.trim()) {
+      say("There is nothing to save yet.");
+      return;
+    }
+    var doc = looksLikeFullDocument(code) ? code :
+      "<!DOCTYPE html><html><head><meta charset=\"utf-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "</head><body>" + code + "</body></html>";
+    var blob = new Blob([doc], { type: "text/html" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "my-app.html";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 4000);
+    say("Saved as my-app.html.");
+  }
+
+  document.getElementById("add").addEventListener("click", function () {
+    addBox("", true);
+    say("Box added. Piece " + pieces.querySelectorAll("textarea").length + ".");
+  });
+
+  document.getElementById("create").addEventListener("click", create);
+  document.getElementById("download").addEventListener("click", download);
+
+  document.getElementById("clear").addEventListener("click", function () {
+    pieces.innerHTML = "";
+    nextId = 0;
+    output.innerHTML = "";
+    outputNote.textContent = "Nothing has been created yet. Paste some HTML above and press Create app.";
+    addBox("", true);
+    say("Cleared. One empty box is ready.");
+  });
+
+  addBox("", false);
+})();
+</script>
+</body>
+</html>
