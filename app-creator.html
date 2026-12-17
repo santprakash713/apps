@@ -47,6 +47,7 @@
 <body>
 <h1>App Creator</h1>
 <p class="lead">Paste your HTML in pieces. Press Create app and it runs right here, in this page.</p>
+<p class="small" id="made-by">Made by Sant Prakash.</p>
 <p class="small">This page is the structure; the code is yours. Whatever you paste is what runs. Change a
 piece and press Create app again, and the result updates for everyone who opens this page - nobody has
 to install anything.</p>
@@ -79,7 +80,19 @@ to install anything.</p>
 <div id="output"></div>
 
 <footer>
-  <p>One file, no build step, no install. Everything runs in your own browser.</p>
+  <h2 id="contact-heading">Contact us</h2>
+  <p class="small">These are Sant Prakash's own links, the same ones inside Accessible Games.</p>
+  <p><button type="button" id="contact-toggle" aria-expanded="false" aria-controls="contact-links">Contact us</button></p>
+  <p class="small" id="contact-status" role="status" aria-live="polite"></p>
+  <ul id="contact-links" hidden>
+    <li><a href="https://whatsapp.com/channel/0029Vb5yEeNEquiT0ZzCjl04" target="_blank" rel="noopener">Join My WhatsApp Channel</a></li>
+    <li><a href="https://chat.whatsapp.com/HPYRo2BzQK8Ecj1kmWSBpK" target="_blank" rel="noopener">Join My WhatsApp Group</a></li>
+    <li><a href="https://t.me/Earthoftechnologyfortheblind" target="_blank" rel="noopener">Join My Telegram Channel</a></li>
+    <li><a href="https://t.me/Earthoftechnologyfortheblind77" target="_blank" rel="noopener">Join My Telegram Group</a></li>
+    <li><a href="https://www.youtube.com/@Earthoftechnologyfortheblind77" target="_blank" rel="noopener">Subscribe to My YouTube Channel</a></li>
+    <li><a href="https://wa.me/919236927156" target="_blank" rel="noopener">Contact Creator on WhatsApp, +91 92369 27156</a></li>
+  </ul>
+  <p>App Creator is made by Sant Prakash. One file, no build step, no install: everything runs in your own browser.</p>
 </footer>
 
 <script>
@@ -358,6 +371,30 @@ to install anything.</p>
     addBox("", true);
     say("Cleared. One empty box is ready.");
   });
+
+  // Contact us: the links stay out of the way until they are asked for, and opening them says
+  // what is there and puts the cursor on the first one.
+  var contactToggle = document.getElementById("contact-toggle");
+  var contactLinks = document.getElementById("contact-links");
+  var contactStatus = document.getElementById("contact-status");
+  if (contactToggle && contactLinks) {
+    contactToggle.addEventListener("click", function () {
+      var opening = contactLinks.hasAttribute("hidden");
+      if (opening) contactLinks.removeAttribute("hidden");
+      else contactLinks.setAttribute("hidden", "");
+      contactToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+      if (opening) {
+        contactStatus.textContent = "Six links are open below: Join My WhatsApp Channel, Join My "
+          + "WhatsApp Group, Join My Telegram Channel, Join My Telegram Group, Subscribe to My "
+          + "YouTube Channel, and Contact Creator on WhatsApp.";
+        var first = contactLinks.querySelector("a");
+        if (first) first.focus();
+      } else {
+        contactStatus.textContent = "The links are closed again.";
+        contactToggle.focus();
+      }
+    });
+  }
 
   addBox("", false);
 })();
