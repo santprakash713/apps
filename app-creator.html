@@ -60,6 +60,7 @@ to install anything.</p>
 
 <div class="row">
   <button type="button" id="create">Create app</button>
+  <button type="button" id="run">Run</button>
   <button type="button" class="secondary" id="download">Save the combined file</button>
   <span class="status" id="status" role="status" aria-live="polite"></span>
 </div>
@@ -199,6 +200,84 @@ to install anything.</p>
   });
 
   document.getElementById("create").addEventListener("click", create);
+
+  // ---- Run: a full preview page of its own, which follows every change as it is typed ----
+  var previewWindow = null;
+  var pushTimer = null;
+
+  function previewDocument() {
+    return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "<title>Preview</title>" +
+      "<style>html,body{margin:0;height:100%;font-family:system-ui,sans-serif}" +
+      "h1{font-size:1.4rem;margin:16px 16px 8px}" +
+      ".note{margin:0 16px 12px;font-size:.9rem;opacity:.8}" +
+      "#frame{width:calc(100% - 32px);height:calc(100% - 130px);margin:0 16px 16px;" +
+      "border:1px solid #8884;border-radius:10px;background:#fff}" +
+      "#empty{padding:0 16px;opacity:.8}</style></head><body>" +
+      "<h1>Preview</h1>" +
+      "<p class=\"note\" id=\"note\">This is your app, running live. Every change you make in the " +
+      "other page shows here straight away.</p>" +
+      "<div id=\"empty\">Nothing has been pasted yet.</div>" +
+      "<iframe id=\"frame\" title=\"Your app preview\" sandbox=\"allow-scripts allow-forms " +
+      "allow-modals allow-popups allow-downloads\" style=\"display:none\"></iframe>" +
+      "</body></html>";
+  }
+
+  function buildDocument(code) {
+    if (!code.trim()) return "";
+    if (looksLikeFullDocument(code)) return code;
+    return "<!DOCTYPE html><html><head><meta charset=\"utf-8\">" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "<style>body{font-family:system-ui,sans-serif;margin:16px}</style></head><body>" +
+      code + "</body></html>";
+  }
+
+  function pushPreview() {
+    if (!previewWindow || previewWindow.closed) return;
+    var frame = previewWindow.document.getElementById("frame");
+    var empty = previewWindow.document.getElementById("empty");
+    var note = previewWindow.document.getElementById("note");
+    if (!frame) return;
+    var doc = buildDocument(combined());
+    if (!doc) {
+      frame.style.display = "none";
+      if (empty) { empty.style.display = "block"; empty.textContent = "Nothing has been pasted yet."; }
+      return;
+    }
+    if (empty) empty.style.display = "none";
+    frame.style.display = "block";
+    frame.setAttribute("srcdoc", doc);
+    if (note) {
+      note.textContent = "This is your app, running live. It was built from " +
+        pieces.querySelectorAll("textarea").length + " box(es), " + combined().length +
+        " characters, and it updates as you type.";
+    }
+  }
+
+  function schedulePreview() {
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushPreview, 350);
+  }
+
+  function run() {
+    var win = window.open("", "_blank");
+    if (!win) {
+      say("The browser blocked the new page. Allow pop-ups for this site, or use Create app below.");
+      return;
+    }
+    previewWindow = win;
+    win.document.open();
+    win.document.write(previewDocument());
+    win.document.close();
+    pushPreview();
+    say("Preview opened in a new page. It follows every change you make.");
+  }
+
+  document.getElementById("run").addEventListener("click", run);
+
+  // Any typing in any box updates the preview page, with no button to press.
+  pieces.addEventListener("input", schedulePreview);
   document.getElementById("download").addEventListener("click", download);
 
   document.getElementById("clear").addEventListener("click", function () {
