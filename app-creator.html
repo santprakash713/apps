@@ -46,7 +46,7 @@
 </head>
 <body>
 <h1>App Creator</h1>
-<p class="lead">Paste your HTML in pieces. Press Create app and it runs right here, in this page.</p>
+<p class="lead">Paste your HTML in pieces. It runs right here, in this page, and it updates the moment you type.</p>
 <p class="small" id="made-by">Made by Sant Prakash.</p>
 <p class="small">This page is the structure; the code is yours. Whatever you paste is what runs. Change a
 piece and press Create app again, and the result updates for everyone who opens this page - nobody has
@@ -69,7 +69,6 @@ to install anything.</p>
 <div class="row">
   <button type="button" id="create">Create app</button>
   <button type="button" id="run">Run</button>
-  <button type="button" class="secondary" id="download">Save the combined file</button>
   <span class="status" id="status" role="status" aria-live="polite"></span>
 </div>
 
@@ -78,6 +77,12 @@ to install anything.</p>
 <h2>Your app</h2>
 <p class="small" id="output-note">Nothing has been created yet. Paste some HTML above and press Create app.</p>
 <div id="output"></div>
+
+<h2>Your apps</h2>
+<p class="small">Every app you make is kept in this browser, on this device. Another phone or computer
+will not see them, and clearing this browser's data removes them.</p>
+<p class="small" id="apps-status" role="status" aria-live="polite"></p>
+<div id="apps"></div>
 
 <footer>
   <h2 id="contact-heading">Contact us</h2>
@@ -166,10 +171,10 @@ to install anything.</p>
     return /<html[\s>]/i.test(code) || /<!doctype/i.test(code);
   }
 
-  function create() {
+  function create(quiet) {
     var code = combined();
     if (!code.trim()) {
-      say("There is nothing to run yet. Paste some HTML in a box first.");
+      if (!quiet) say("There is nothing to run yet. Paste some HTML in a box first.");
       outputNote.textContent = "Nothing has been created yet. Paste some HTML above and press Create app.";
       return;
     }
@@ -190,28 +195,7 @@ to install anything.</p>
     output.appendChild(frame);
     outputNote.textContent = "Your app is running below. It was built from " +
       pieces.querySelectorAll("textarea").length + " box(es), " + code.length + " characters.";
-    say("Created. Your app is running below.");
-  }
-
-  function download() {
-    var code = combined();
-    if (!code.trim()) {
-      say("There is nothing to save yet.");
-      return;
-    }
-    var doc = looksLikeFullDocument(code) ? code :
-      "<!DOCTYPE html><html><head><meta charset=\"utf-8\">" +
-      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
-      "</head><body>" + code + "</body></html>";
-    var blob = new Blob([doc], { type: "text/html" });
-    var link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "my-app.html";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(function () { URL.revokeObjectURL(link.href); }, 4000);
-    say("Saved as my-app.html.");
+    if (!quiet) say("Created. Your app is running below.");
   }
 
   document.getElementById("add").addEventListener("click", function () {
@@ -220,6 +204,167 @@ to install anything.</p>
   });
 
   document.getElementById("create").addEventListener("click", create);
+
+  // ---- The apps made so far, kept in this browser on this device ----
+  var STORE_KEY = "appCreator.apps.v1";
+  var appsEl = document.getElementById("apps");
+  var appsStatus = document.getElementById("apps-status");
+  var currentId = null;
+
+  function loadApps() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Object.prototype.toString.call(list) === "[object Array]" ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveApps(list) {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(list));
+    } catch (e) {
+      if (appsStatus) appsStatus.textContent = "This browser will not keep the list, so these apps last only until the page closes.";
+    }
+  }
+
+  function piecesNow() {
+    var all = pieces.querySelectorAll("textarea");
+    var out = [];
+    for (var i = 0; i < all.length; i++) out.push(all[i].value);
+    return out;
+  }
+
+  function nameForList() {
+    var box = document.getElementById("appname");
+    var name = box ? box.value.trim() : "";
+    return name || "Untitled app";
+  }
+
+  function whenText(ms) {
+    var d = new Date(ms);
+    var today = new Date();
+    var hh = d.getHours(), mm = d.getMinutes();
+    var time = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+    if (d.getDate() === today.getDate() && d.getMonth() === today.getMonth()
+        && d.getFullYear() === today.getFullYear()) return time;
+    return d.getDate() + "/" + (d.getMonth() + 1) + " at " + time;
+  }
+
+  // Keeps what is in the boxes right now as one app in the list: the app that is open is updated,
+  // and anything typed with no app open becomes a new one.
+  function remember() {
+    var bits = piecesNow();
+    var code = bits.join("\n");
+    if (!code.trim() && nameForList() === "Untitled app") return;
+    var list = loadApps();
+    var entry = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === currentId) entry = list[i];
+    var made = false;
+    if (!entry) {
+      currentId = "a" + (new Date().getTime());
+      entry = { id: currentId, name: "", pieces: [], updated: 0 };
+      list.push(entry);
+      made = true;
+    }
+    entry.name = nameForList();
+    entry.pieces = bits;
+    entry.updated = new Date().getTime();
+    list.sort(function (a, b) { return b.updated - a.updated; });
+    saveApps(list);
+    paintApps(list);
+    if (made && appsStatus) {
+      appsStatus.textContent = "Saved. Your apps are listed below, " + list.length + " so far.";
+    }
+  }
+
+  var appsSignature = "";
+
+  function paintApps(list) {
+    if (!appsEl) return;
+    if (!list) list = loadApps();
+    var signature = "";
+    for (var k = 0; k < list.length; k++) signature += list[k].id + "|" + list[k].name + ";";
+    if (signature === appsSignature) return;
+    appsSignature = signature;
+    appsEl.innerHTML = "";
+    if (!list.length) {
+      var empty = document.createElement("p");
+      empty.className = "small";
+      empty.textContent = "No apps yet. Whatever you write in a box is kept here by itself.";
+      appsEl.appendChild(empty);
+      return;
+    }
+    var ul = document.createElement("ul");
+    for (var i = 0; i < list.length; i++) {
+      (function (app) {
+        var li = document.createElement("li");
+        var open = document.createElement("button");
+        open.type = "button";
+        open.className = "ghost";
+        open.textContent = "Open " + app.name;
+        open.setAttribute("aria-label", "Open " + app.name + ", last changed at " + whenText(app.updated));
+        open.addEventListener("click", function () { openApp(app.id); });
+        li.appendChild(open);
+        li.appendChild(document.createTextNode(" "));
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "ghost";
+        del.textContent = "Delete";
+        del.setAttribute("aria-label", "Delete " + app.name);
+        del.addEventListener("click", function () { removeApp(app.id, app.name); });
+        li.appendChild(del);
+        ul.appendChild(li);
+      })(list[i]);
+    }
+    appsEl.appendChild(ul);
+  }
+
+  function openApp(id) {
+    var list = loadApps();
+    var entry = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) entry = list[i];
+    if (!entry) {
+      if (appsStatus) appsStatus.textContent = "That app is not there any more.";
+      return;
+    }
+    pieces.innerHTML = "";
+    nextId = 0;
+    var bits = entry.pieces && entry.pieces.length ? entry.pieces : [""];
+    for (var j = 0; j < bits.length; j++) addBox(bits[j], false);
+    var box = document.getElementById("appname");
+    if (box) box.value = entry.name === "Untitled app" ? "" : entry.name;
+    currentId = entry.id;
+    create(true);
+    pushPreview();
+    var firstBox = pieces.querySelector("textarea");
+    if (firstBox) firstBox.focus();
+    if (appsStatus) {
+      appsStatus.textContent = "Opened " + entry.name + ". " + bits.length
+        + (bits.length === 1 ? " box is" : " boxes are")
+        + " ready to edit, and every change runs at once.";
+    }
+  }
+
+  function removeApp(id, name) {
+    var list = loadApps();
+    var keep = [];
+    for (var i = 0; i < list.length; i++) if (list[i].id !== id) keep.push(list[i]);
+    saveApps(keep);
+    if (currentId === id) currentId = null;
+    paintApps(keep);
+    if (appsStatus) {
+      appsStatus.textContent = "Deleted " + name + ". " + keep.length
+        + (keep.length === 1 ? " app is" : " apps are") + " left.";
+    }
+    var next = appsEl ? appsEl.querySelector("button") : null;
+    if (next) next.focus();
+    else {
+      var addBtn = document.getElementById("add");
+      if (addBtn) addBtn.focus();
+    }
+  }
 
   // ---- Run: a full preview page of its own, which follows every change as it is typed ----
   var previewWindow = null;
@@ -336,9 +481,16 @@ to install anything.</p>
     }
   }
 
+  // One debounce for everything a keystroke should cause: the preview page follows, the app runs
+  // again in this page, and what is in the boxes is kept in the list. All of it is silent, so
+  // nothing talks over him while he types.
   function schedulePreview() {
     if (pushTimer) clearTimeout(pushTimer);
-    pushTimer = setTimeout(pushPreview, 350);
+    pushTimer = setTimeout(function () {
+      pushPreview();
+      create(true);
+      remember();
+    }, 400);
   }
 
   function run() {
@@ -361,15 +513,15 @@ to install anything.</p>
   pieces.addEventListener("input", schedulePreview);
   var nameBox = document.getElementById("appname");
   if (nameBox) nameBox.addEventListener("input", schedulePreview);
-  document.getElementById("download").addEventListener("click", download);
 
   document.getElementById("clear").addEventListener("click", function () {
     pieces.innerHTML = "";
     nextId = 0;
     output.innerHTML = "";
     outputNote.textContent = "Nothing has been created yet. Paste some HTML above and press Create app.";
+    currentId = null;
     addBox("", true);
-    say("Cleared. One empty box is ready.");
+    say("Cleared. One empty box is ready. Anything you type now becomes a new app in the list.");
   });
 
   // Contact us: the links stay out of the way until they are asked for, and opening them says
@@ -397,6 +549,7 @@ to install anything.</p>
   }
 
   addBox("", false);
+  paintApps();
 })();
 </script>
 </body>
