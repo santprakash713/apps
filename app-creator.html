@@ -520,8 +520,10 @@ will not see them, and clearing this browser's data removes them.</p>
     output.innerHTML = "";
     outputNote.textContent = "Nothing has been created yet. Paste some HTML above and press Create app.";
     currentId = null;
+    var nameBoxClear = document.getElementById("appname");
+    if (nameBoxClear) nameBoxClear.value = "";
     addBox("", true);
-    say("Cleared. One empty box is ready. Anything you type now becomes a new app in the list.");
+    say("Cleared. One empty box is ready and the name is empty too. Anything you type now becomes a new app in the list.");
   });
 
   // Contact us: the links stay out of the way until they are asked for, and opening them says
