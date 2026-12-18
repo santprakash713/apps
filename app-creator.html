@@ -41,6 +41,11 @@
   }
   .ad-slot:empty::before { content: "Ad slot (reserved, not active yet)"; }
   footer { margin-top: 40px; font-size: .88rem; opacity: .8; }
+  #perm-section { border: 1px solid #8884; border-radius: 10px; padding: 8px 12px 12px; margin: 8px 0; }
+  #perm-section label { display: block; padding: 12px 4px; border-bottom: 1px solid #8883; font-size: 1.05rem; }
+  #perm-section input { width: 28px; height: 28px; margin-right: 12px; vertical-align: middle; }
+  #perm-save { margin-top: 12px; width: 100%; }
+  .hint { font-size: .9rem; opacity: .85; margin: 4px 0 0; }
   a { color: inherit; }
 </style>
 </head>
@@ -58,6 +63,20 @@ to install anything.</p>
   <input id="appname" type="text" maxlength="40" aria-label="Your app's name"
          placeholder="My app" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #8886;min-width:240px">
 </div>
+<div class="row">
+  <button type="button" class="ghost" id="logo">ऐप का लोगो</button>
+  <input type="file" id="logofile" accept="image/*" style="display:none">
+  <img id="logo-preview" alt="" style="display:none;width:56px;height:56px;border-radius:12px">
+  <span class="hint" id="logo-status" role="status" aria-live="polite"></span>
+</div>
+
+<!-- परमिशंस: a permanent part of the page, holding the tick boxes and one Save button, and
+     nothing else. It is here from the moment the page opens, whether or not a name has been typed. -->
+<h2 id="perms-heading">परमिशंस</h2>
+<div id="perm-section" role="group" aria-labelledby="perms-heading">
+  <div id="perm-list"></div>
+  <button type="button" id="perm-save">सेव करें</button>
+</div>
 
 <h2>Your code, piece by piece</h2>
 <div id="pieces" aria-live="off"></div>
@@ -68,7 +87,8 @@ to install anything.</p>
 
 <div class="row">
   <button type="button" id="create">Create app</button>
-  <button type="button" id="run">Run</button>
+  <button type="button" id="run">प्रीव्यू कोड</button>
+  <button type="button" id="download">ऐप डाउनलोड करें</button>
   <span class="status" id="status" role="status" aria-live="polite"></span>
 </div>
 
@@ -109,6 +129,180 @@ will not see them, and clearing this browser's data removes them.</p>
   var output = document.getElementById("output");
   var outputNote = document.getElementById("output-note");
   var nextId = 0;
+  // The permissions a built app can ask for, in the order they are shown. This list is the same
+  // one the build reads (permissions.tsv); a key here that the build does not know is refused there.
+  var PERMS = [
+    { key: "internet", hi: "इंटरनेट", en: "Internet", on: true },
+    { key: "record_audio", hi: "माइक्रोफ़ोन", en: "Microphone", on: false },
+    { key: "camera", hi: "कैमरा", en: "Camera", on: false },
+    { key: "fine_location", hi: "लोकेशन, सटीक", en: "Location, precise", on: false },
+    { key: "coarse_location", hi: "लोकेशन, अनुमानित", en: "Location, approximate", on: false },
+    { key: "background_location", hi: "बैकग्राउंड लोकेशन", en: "Background location", on: false },
+    { key: "media_images", hi: "गैलरी की तस्वीरें", en: "Gallery photos", on: false },
+    { key: "media_video", hi: "गैलरी के वीडियो", en: "Gallery videos", on: false },
+    { key: "media_audio", hi: "गैलरी के ऑडियो", en: "Gallery audio", on: false },
+    { key: "read_storage", hi: "फ़ाइलें पढ़ना", en: "Read files", on: false },
+    { key: "write_storage", hi: "फ़ाइलें लिखना", en: "Write files", on: false },
+    { key: "manage_storage", hi: "सभी फ़ाइलें", en: "All files", on: false },
+    { key: "read_contacts", hi: "संपर्क पढ़ना", en: "Read contacts", on: false },
+    { key: "write_contacts", hi: "संपर्क बदलना", en: "Write contacts", on: false },
+    { key: "call_phone", hi: "फ़ोन कॉल करना", en: "Make calls", on: false },
+    { key: "read_phone_state", hi: "फ़ोन की जानकारी", en: "Phone state", on: false },
+    { key: "send_sms", hi: "मैसेज भेजना", en: "Send messages", on: false },
+    { key: "read_sms", hi: "मैसेज पढ़ना", en: "Read messages", on: false },
+    { key: "read_calendar", hi: "कैलेंडर पढ़ना", en: "Read calendar", on: false },
+    { key: "write_calendar", hi: "कैलेंडर बदलना", en: "Write calendar", on: false },
+    { key: "post_notifications", hi: "सूचनाएं", en: "Notifications", on: false },
+    { key: "vibrate", hi: "वाइब्रेट", en: "Vibrate", on: false },
+    { key: "activity_recognition", hi: "चलना-दौड़ना पहचानना", en: "Activity recognition", on: false },
+    { key: "body_sensors", hi: "शरीर के सेंसर", en: "Body sensors", on: false },
+    { key: "bluetooth_connect", hi: "ब्लूटूथ जोड़ना", en: "Bluetooth connect", on: false },
+    { key: "bluetooth_scan", hi: "ब्लूटूथ खोजना", en: "Bluetooth scan", on: false },
+    { key: "nfc", hi: "NFC", en: "NFC", on: false },
+    { key: "wake_lock", hi: "स्क्रीन जगाए रखना", en: "Keep awake", on: false },
+    { key: "read_media_visual", hi: "चुनी हुई तस्वीरें (चयन)", en: "Selected photos only", on: false },
+    { key: "network_state", hi: "नेटवर्क की जानकारी", en: "Network state", on: false },
+    { key: "wifi_state", hi: "वाई-फ़ाई की जानकारी", en: "Wi-Fi state", on: false },
+    { key: "change_wifi", hi: "वाई-फ़ाई बदलना", en: "Change Wi-Fi", on: false },
+    { key: "foreground_service", hi: "बैकग्राउंड में चलना", en: "Run in background", on: false },
+    { key: "exact_alarm", hi: "सटीक अलार्म", en: "Exact alarms", on: false },
+    { key: "request_install", hi: "ऐप इंस्टॉल करना", en: "Install apps", on: false },
+    { key: "system_alert_window", hi: "दूसरे ऐप के ऊपर दिखना", en: "Draw over other apps", on: false },
+    { key: "receive_boot", hi: "फ़ोन चालू होने पर शुरू", en: "Start on boot", on: false },
+    { key: "use_biometric", hi: "फ़िंगरप्रिंट", en: "Fingerprint", on: false },
+    { key: "modify_audio", hi: "आवाज़ की सेटिंग", en: "Audio settings", on: false },
+    { key: "flashlight", hi: "फ़्लैशलाइट", en: "Flashlight", on: false },
+    { key: "read_call_log", hi: "कॉल इतिहास", en: "Call history", on: false },
+    { key: "use_full_screen", hi: "फ़ुल स्क्रीन सूचना", en: "Full screen alerts", on: false },
+  ];
+
+  // What is ticked right now. Kept with the app it belongs to, so opening an app brings its own
+  // permissions back, and a fresh app starts from the list's defaults.
+  var permKeys = null;
+
+  function defaultPermKeys() {
+    var out = [];
+    for (var i = 0; i < PERMS.length; i++) if (PERMS[i].on) out.push(PERMS[i].key);
+    return out;
+  }
+
+  function currentPermKeys() {
+    return permKeys ? permKeys.slice() : defaultPermKeys();
+  }
+
+  function setPermKeys(keys) {
+    permKeys = keys ? keys.slice() : defaultPermKeys();
+  }
+
+  function hasPermKey(key) {
+    var now = currentPermKeys();
+    for (var i = 0; i < now.length; i++) if (now[i] === key) return true;
+    return false;
+  }
+
+  // The tick boxes are drawn once when the page opens and again whenever a different app is
+  // opened, so the परमिशंस section always shows the permissions of the app in front of the person.
+  function renderPermBoxes() {
+    var list = document.getElementById("perm-list");
+    if (!list) return;
+    list.innerHTML = "";
+    var now = currentPermKeys();
+    for (var i = 0; i < PERMS.length; i++) {
+      var p = PERMS[i];
+      var label = document.createElement("label");
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.setAttribute("data-key", p.key);
+      box.checked = false;
+      for (var j = 0; j < now.length; j++) if (now[j] === p.key) box.checked = true;
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(p.hi + " (" + p.en + ")"));
+      list.appendChild(label);
+    }
+  }
+
+  function savePermScreen() {
+    var list = document.getElementById("perm-list");
+    if (!list) return;
+    var boxes = list.querySelectorAll("input[type=checkbox]");
+    var keys = [];
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) keys.push(boxes[i].getAttribute("data-key"));
+    permKeys = keys;
+    var names = [];
+    for (var k = 0; k < keys.length; k++) {
+      for (var m = 0; m < PERMS.length; m++) if (PERMS[m].key === keys[k]) names.push(PERMS[m].hi);
+    }
+    say(keys.length ? "सेव हो गया। " + names.join(", ") + "।" : "सेव हो गया। कोई परमिशंस नहीं चुनी गई।");
+    remember();
+    pushPreview();
+  }
+
+  // The app's picture. The phone's own picker chooses it, and it is shrunk here before it is sent:
+  // 192 by 192 is everything a launcher icon needs, and keeping it small keeps the build request
+  // inside the size GitHub accepts.
+  var logoData = "";
+  var LOGO_MAX = 192;
+  var LOGO_BYTES_MAX = 24000;
+
+  function logoFromFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) {
+      logoStatus("यह तस्वीर नहीं है। कोई तस्वीर चुनें। (That is not an image.)");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var side = Math.min(img.width, img.height);
+        var sx = (img.width - side) / 2;
+        var sy = (img.height - side) / 2;
+        var canvas = document.createElement("canvas");
+        canvas.width = LOGO_MAX;
+        canvas.height = LOGO_MAX;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, LOGO_MAX, LOGO_MAX);
+        var data = canvas.toDataURL("image/png");
+        var bytes = Math.round((data.length - "data:image/png;base64,".length) * 0.75);
+        if (bytes > LOGO_BYTES_MAX) {
+          data = canvas.toDataURL("image/jpeg", 0.8);
+          bytes = Math.round((data.length - "data:image/jpeg;base64,".length) * 0.75);
+        }
+        if (bytes > LOGO_BYTES_MAX) {
+          logoStatus("यह तस्वीर बहुत भारी है। छोटी तस्वीर चुनें। (That picture is too heavy; choose a smaller one.)");
+          return;
+        }
+        logoData = data;
+        var preview = document.getElementById("logo-preview");
+        if (preview) { preview.src = data; preview.style.display = "block"; }
+        logoStatus("लोगो सेव हो गया, " + LOGO_MAX + "×" + LOGO_MAX + " तस्वीर, " + Math.round(bytes / 1024)
+          + " KB. यही ऐप का आइकन बनेगा। (Logo saved; it becomes the app icon.)");
+        pushPreview();
+      };
+      img.onerror = function () { logoStatus("यह तस्वीर खुल नहीं रही। दूसरी चुनें। (That picture could not be read.)"); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { logoStatus("तस्वीर पढ़ी नहीं जा सकी। (The picture could not be read.)"); };
+    reader.readAsDataURL(file);
+  }
+
+  function logoStatus(text) {
+    var el = document.getElementById("logo-status");
+    if (el) el.textContent = text;
+  }
+
+  var logoBtn = document.getElementById("logo");
+  var logoFile = document.getElementById("logofile");
+  if (logoBtn && logoFile) {
+    logoBtn.addEventListener("click", function () { logoFile.click(); });
+    logoFile.addEventListener("change", function () {
+      logoFromFile(logoFile.files && logoFile.files[0]);
+    });
+  }
+
+  var permSave = document.getElementById("perm-save");
+  if (permSave) permSave.addEventListener("click", savePermScreen);
+  renderPermBoxes();
 
   function say(text) {
     statusEl.textContent = text;
@@ -270,6 +464,7 @@ will not see them, and clearing this browser's data removes them.</p>
     }
     entry.name = nameForList();
     entry.pieces = bits;
+    entry.perms = currentPermKeys();
     entry.updated = new Date().getTime();
     list.sort(function (a, b) { return b.updated - a.updated; });
     saveApps(list);
@@ -335,6 +530,8 @@ will not see them, and clearing this browser's data removes them.</p>
     for (var j = 0; j < bits.length; j++) addBox(bits[j], false);
     var box = document.getElementById("appname");
     if (box) box.value = entry.name === "Untitled app" ? "" : entry.name;
+    setPermKeys(entry.perms);
+    renderPermBoxes();
     currentId = entry.id;
     create(true);
     pushPreview();
@@ -407,7 +604,8 @@ will not see them, and clearing this browser's data removes them.</p>
       "<iframe id=\"frame\" title=\"Your app preview\" sandbox=\"allow-scripts allow-forms " +
       "allow-modals allow-popups allow-downloads\" style=\"display:none\"></iframe>" +
       "<div id=\"dl\">" +
-      "<button type=\"button\" id=\"apk\">Download APK</button>" +
+      "<button type=\"button\" id=\"preview\">प्रीव्यू कोड</button> " +
+      "<button type=\"button\" id=\"apk\">ऐप डाउनलोड करें</button>" +
       "<div id=\"bar\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" " +
       "aria-valuenow=\"0\" aria-label=\"build progress\" style=\"display:none\">" +
       "<div id=\"fill\"></div></div>" +
@@ -416,8 +614,10 @@ will not see them, and clearing this browser's data removes them.</p>
       "named after your app, and signed with a debug key so you can try it. It is deleted after 24 " +
       "hours. Or add this page to your home screen and skip the build altogether.</p>" +
       "</div>" +
-      "<script>var pastedCode='';var appName='My app';var buildId='';var timer=null;" +
+      "<script>var pastedCode='';var appName='My app';var buildId='';var timer=null;var perms=[];" +
       "window.setCode=function(code,name){pastedCode=code;if(name&&name.trim()){appName=name.trim();}}" +
+      "window.setPerms=function(p){perms=p||[];};var logo='';" +
+      "window.setLogo=function(l){logo=l||'';};" +
       "function say(text){document.getElementById('stage').textContent=text;}" +
       "function paint(percent,stage){var bar=document.getElementById('bar');" +
       "var fill=document.getElementById('fill');bar.style.display='block';" +
@@ -432,16 +632,21 @@ will not see them, and clearing this browser's data removes them.</p>
       "document.getElementById('stage').appendChild(a);say('Done. The APK is ready.');}" +
       "}).catch(function(){say('Could not reach the build service. Trying again.');});}" +
       "var API=" + JSON.stringify(BUILD_API) + ";" +
-      "document.getElementById('apk').addEventListener('click',function(){" +
+      "document.getElementById('preview').addEventListener('click',function(){" +
+      "var f=document.getElementById('frame');if(!f)return;" +
+      "if(!pastedCode.trim()){say('There is nothing to preview yet.');return;}" +
+      "f.setAttribute('srcdoc',pastedCode);f.style.display='block';say('Preview refreshed.');});" +
+      "window.startBuild=function(){" +
       "if(!API){say('The build service is not set up yet.');return;}" +
       "if(!pastedCode.trim()){say('There is nothing to build yet.');return;}" +
-      "this.disabled=true;say('Sending your code to be built.');" +
+      "document.getElementById('apk').disabled=true;say('Sending your code to be built.');" +
       "fetch(API+'/build',{method:'POST',headers:{'Content-Type':'application/json'}," +
-      "body:JSON.stringify({code:pastedCode,name:appName})}).then(function(r){return r.json();})" +
+      "body:JSON.stringify({code:pastedCode,name:appName,permissions:perms,logo:logo})}).then(function(r){return r.json();})" +
       ".then(function(j){if(j.error){say(j.error);document.getElementById('apk').disabled=false;return;}" +
       "buildId=j.buildId;paint(1,'Queued');timer=setInterval(poll,2000);})" +
       ".catch(function(){say('Could not reach the build service.');" +
-      "document.getElementById('apk').disabled=false;});});" +
+      "document.getElementById('apk').disabled=false;});};" +
+      "document.getElementById('apk').addEventListener('click',function(){window.startBuild();});" +
       "<\/script>" +
       "</body></html>";
   }
@@ -474,6 +679,8 @@ will not see them, and clearing this browser's data removes them.</p>
       var nameBox = document.getElementById("appname");
       previewWindow.setCode(combined(), nameBox ? nameBox.value : "");
     }
+    if (typeof previewWindow.setPerms === "function") previewWindow.setPerms(currentPermKeys());
+    if (typeof previewWindow.setLogo === "function") previewWindow.setLogo(logoData);
     if (note) {
       note.textContent = "This is your app, running live. It was built from " +
         pieces.querySelectorAll("textarea").length + " box(es), " + combined().length +
@@ -508,6 +715,31 @@ will not see them, and clearing this browser's data removes them.</p>
   }
 
   document.getElementById("run").addEventListener("click", run);
+
+  // ऐप डाउनलोड करें here opens the download page and starts the build on it, so there is one
+  // place that does the building and one place that shows how far it has got.
+  function download() {
+    if (!BUILD_API) {
+      say("बिल्ड सेवा अभी तैयार नहीं है। कोड प्रीव्यू में चल रहा है, पर APK बनाने वाली सेवा "
+        + "अभी जोड़ी नहीं गई है। (The build service is not set up yet.)");
+      return;
+    }
+    if (!combined().trim()) {
+      say("पहले कोड लिखें, फिर ऐप डाउनलोड करें। (There is no code to build yet.)");
+      return;
+    }
+    run();
+    if (!previewWindow || previewWindow.closed) return;
+    say("डाउनलोड पेज खुल गया है। (The download page is open.)");
+    setTimeout(function () {
+      if (previewWindow && !previewWindow.closed && typeof previewWindow.startBuild === "function") {
+        previewWindow.startBuild();
+      }
+    }, 700);
+  }
+
+  var dlBtn = document.getElementById("download");
+  if (dlBtn) dlBtn.addEventListener("click", download);
 
   // Any typing in any box updates the preview page, with no button to press.
   pieces.addEventListener("input", schedulePreview);
