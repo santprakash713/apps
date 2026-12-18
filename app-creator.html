@@ -573,9 +573,12 @@ will not see them, and clearing this browser's data removes them.</p>
   }
   var pushTimer = null;
 
-  // Where the build service lives. Filled in once the Worker is deployed; empty means the button
-  // says plainly that it is not set up yet instead of pretending.
+  // Where the build service lives, and the key that lets this page use it. Both are filled in when
+  // the Worker is deployed; while they are empty the buttons say plainly that it is not set up yet
+  // instead of pretending. The key is not a GitHub credential: it can only ask for a build, and it
+  // can be changed in one place if it is ever abused.
   var BUILD_API = "";
+  var BUILD_KEY = "";
 
   function previewDocument() {
     return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
@@ -615,7 +618,7 @@ will not see them, and clearing this browser's data removes them.</p>
       "hours. Or add this page to your home screen and skip the build altogether.</p>" +
       "</div>" +
       "<script>var pastedCode='';var appName='My app';var buildId='';var timer=null;var perms=[];" +
-      "window.setCode=function(code,name){pastedCode=code;if(name&&name.trim()){appName=name.trim();}}" +
+      "window.setCode=function(code,name){pastedCode=code;if(name&&name.trim()){appName=name.trim();}};" +
       "window.setPerms=function(p){perms=p||[];};var logo='';" +
       "window.setLogo=function(l){logo=l||'';};" +
       "function say(text){document.getElementById('stage').textContent=text;}" +
@@ -623,15 +626,17 @@ will not see them, and clearing this browser's data removes them.</p>
       "var fill=document.getElementById('fill');bar.style.display='block';" +
       "bar.setAttribute('aria-valuenow',String(percent));fill.style.width=percent+'%';" +
       "say(stage+', '+percent+' percent.');}" +
-      "function poll(){fetch(API+'/status?id='+encodeURIComponent(buildId)).then(function(r){return r.json();})" +
+      "function poll(){fetch(API+'/status?id='+encodeURIComponent(buildId),{headers:{'X-Build-Key':KEY}}).then(function(r){return r.json();})" +
       ".then(function(s){if(s.error&&s.percent===undefined){say(s.error);return;}" +
       "paint(s.percent||0,s.stage||'Working');" +
       "if(s.percent>=100&&s.url){clearInterval(timer);document.getElementById('apk').disabled=false;" +
-      "var a=document.createElement('a');a.className='dl';a.href=s.url;a.textContent='Download the APK';" +
+      "say('Done. The APK is ready.');" +
+      "var full=s.url;if(full.charAt(0)==='/'){full=API+full;}" +
+      "var a=document.createElement('a');a.className='dl';a.href=full;a.textContent='ऐप डाउनलोड करें (APK)';" +
       "document.getElementById('stage').appendChild(document.createElement('br'));" +
-      "document.getElementById('stage').appendChild(a);say('Done. The APK is ready.');}" +
+      "document.getElementById('stage').appendChild(a);}" +
       "}).catch(function(){say('Could not reach the build service. Trying again.');});}" +
-      "var API=" + JSON.stringify(BUILD_API) + ";" +
+      "var API=" + JSON.stringify(BUILD_API) + ";var KEY=" + JSON.stringify(BUILD_KEY) + ";" +
       "document.getElementById('preview').addEventListener('click',function(){" +
       "var f=document.getElementById('frame');if(!f)return;" +
       "if(!pastedCode.trim()){say('There is nothing to preview yet.');return;}" +
@@ -640,7 +645,7 @@ will not see them, and clearing this browser's data removes them.</p>
       "if(!API){say('The build service is not set up yet.');return;}" +
       "if(!pastedCode.trim()){say('There is nothing to build yet.');return;}" +
       "document.getElementById('apk').disabled=true;say('Sending your code to be built.');" +
-      "fetch(API+'/build',{method:'POST',headers:{'Content-Type':'application/json'}," +
+      "fetch(API+'/build',{method:'POST',headers:{'Content-Type':'application/json','X-Build-Key':KEY}," +
       "body:JSON.stringify({code:pastedCode,name:appName,permissions:perms,logo:logo})}).then(function(r){return r.json();})" +
       ".then(function(j){if(j.error){say(j.error);document.getElementById('apk').disabled=false;return;}" +
       "buildId=j.buildId;paint(1,'Queued');timer=setInterval(poll,2000);})" +
