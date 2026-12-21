@@ -17,7 +17,7 @@ The host root (https://santprakash713.github.io/) is a separate repository, `san
 
 The group name, "Earth of technology for the blind", appears in two places on that page and both are marked with an HTML comment: the line just above the "WhatsApp Group Guidelines" heading, and the first sentence of the intro. Change both, and the two meta descriptions if the name changes.
 
-The rules on `whatsapp-group-guidelines.html` are one `<li>` per rule, inside `<ol class="rules">`, between the two HTML comments that mark the start and the end of the list. To change a rule, edit that one `<li>`: the bold line is the rule's name and the sentences after it are the rule itself. The numbers are made by the list itself, so adding, removing or reordering a rule keeps the numbering right. Then refresh the page's `lastmod` in `sitemap.xml`.
+The rules on `whatsapp-group-guidelines.html` are one `<li>` per rule, inside `<ol class="rules">`, between the two HTML comments that mark the start and the end of the list. To change a rule, edit that one `<li>`; to add one, copy a line and change its words; to remove one, delete its line. The numbers are made by the list itself, so adding, removing or reordering a rule keeps the numbering right. Then refresh the page's `lastmod` in `sitemap.xml`.
 
 ## Adding a new app page
 
