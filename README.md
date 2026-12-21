@@ -6,11 +6,16 @@ The GitHub Pages site at https://santprakash713.github.io/apps/ : one page per a
 
 - `index.html` - the hub. Lists every app, and carries the version, download button and "what is new" for each.
 - `notepad.html`, `accessible-games.html` - one page per app.
+- `whatsapp-group-guidelines.html` - the rules of the WhatsApp group, in Hindi, with the Join Group button and every link.
 - `sitemap.xml` - every page on the site. Update it when a page is added.
 - `robots.txt` - allows crawlers and points at the sitemap.
 - `google4e13b7208d99a7d8.html` - Google Search Console site verification.
 
 The host root (https://santprakash713.github.io/) is a separate repository, `santprakash713.github.io`, holding `index.html` and the `robots.txt` that Google actually reads, with the sitemap line pointing here.
+
+## Changing the group rules
+
+The rules on `whatsapp-group-guidelines.html` are one `<li>` per rule, inside `<ol class="rules">`, between the two HTML comments that mark the start and the end of the list. To change a rule, edit that one `<li>`: the bold line is the rule's name and the sentences after it are the rule itself. The numbers are made by the list itself, so adding, removing or reordering a rule keeps the numbering right. Then refresh the page's `lastmod` in `sitemap.xml`.
 
 ## Adding a new app page
 
