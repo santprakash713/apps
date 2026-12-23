@@ -20,6 +20,7 @@ Checked on 23 December 2026 by reading `versionName`, `versionCode` and `minSdkV
 
 - `index.html` - the hub. One card per app: version, versionCode, one line about the app, the download button, size and Android version, what is new, and a link to the app's own page. It deliberately carries no long feature lists, so a stale copy of an app's features cannot live here.
 - `notepad.html`, `accessible-games.html`, `screen-recorder.html`, `apk-signer.html`, `secret-recorder.html`, `earth-of-technology.html`, `alpha-tts.html` - one page per app, with the full description.
+- `join.html` - the room invite landing page, served at https://santprakash713.github.io/apps/join . Room invite links are `https://santprakash713.github.io/apps/join?room=<id>`; this page is what a phone without the app (or before Android verifies the link) shows. It offers the Accessible Games download and asks the reader to tap the same link again after installing.
 - `whatsapp-group-guidelines.html` - the rules of the WhatsApp group, in Hindi, with the Join Group button and every link.
 - `privacy-screen-recorder.html` - the screen recorder's privacy policy.
 - `sitemap.xml` - every page on the site. Update it when a page is added.
@@ -29,7 +30,7 @@ Checked on 23 December 2026 by reading `versionName`, `versionCode` and `minSdkV
 - `publish-apks.py` - downloads each entry, checks its size and md5, and creates or updates its GitHub release.
 - `.github/workflows/publish-apks.yml` - runs `publish-apks.py` from the Actions tab, with an input naming one app key or `all`.
 
-The host root (https://santprakash713.github.io/) is a separate repository, `santprakash713.github.io`, holding `index.html` and the `robots.txt` that Google actually reads, with the sitemap line pointing here.
+The host root (https://santprakash713.github.io/) is a separate repository, `santprakash713.github.io`, holding `index.html` and the `robots.txt` that Google actually reads, with the sitemap line pointing here. That repository also holds `.well-known/assetlinks.json`, the Android app-link statement for com.sant.accessiblegames (package, relation and the signing certificate's SHA-256), plus an empty `.nojekyll` file: without it GitHub Pages' Jekyll build drops dot-folders and the file returns 404. A new signing key means a new fingerprint in that file.
 
 ## Publishing a new build (APK and site together)
 
