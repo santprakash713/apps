@@ -1,0 +1,94 @@
+{
+  "notepad": {
+    "tag": "notepad-6.27",
+    "title": "Notepad 6.27",
+    "filename": "Notepad-6.27.apk",
+    "size": 210797954,
+    "md5": "501936053f87bef37a704d0d1957a34c",
+    "notes": "Version 6.27, versionCode 34. Android 5.0 and newer.\n\nThe update box now says that the phone's package installer will open after the update.",
+    "urls": [
+      "https://drive.usercontent.google.com/download?id=1GWlt9v9fKAY1tWXfS8_mJdzunZLdOfnE&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=10Bud6SZ5L1pUzgWEKz9k3-JVXKf0xYvT&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1RSP6f5TPDA7md0r2bYlkHoek57RYi7KF&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1cNF9LLXWdXOvIzlz5W8uH0Eir2vuK8jN&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1hpLve3c2IcuOZjY-1InqQlxWtwCPTbxW&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1lYvhZgxecYU2dvGsEsCXDsojfPuZPQyC&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1C1Gr42LubCUG3r4LNnWs2u1gDQqaTkqi&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1-RNXRz-uv0MC_WN7rBYDx-LqrSlJG3YV&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1pA84XDGBP2AqhPdWxH-lAJ6tDo0GB66b&export=download&confirm=t"
+    ],
+    "publish": false
+  },
+  "accessible-games": {
+    "tag": "accessible-games-3.37.0",
+    "title": "Accessible Games 3.37.0",
+    "filename": "AccessibleGames-3.37.0.apk",
+    "size": 24817780,
+    "md5": "4bf51a925fc0697dfa1116c72d337389",
+    "notes": "Version 3.37.0, versionCode 139. Android 10 and newer.\n\nA voice message being recorded is no longer lost: Back, the screen going off or another app keeps what was recorded, and coming back carries on from the same place.\nThe Send button while recording now sends it; before, it started another recording and sent nothing.\nOpening a group or a chat no longer brings back notifications for messages already received.\nPlain text that cannot be tapped is now a heading instead of a stop of its own.",
+    "urls": [
+      "https://drive.usercontent.google.com/download?id=1knrSQ0iiXRWrAOiA3_ByTS-3K1lIi9AV&export=download&confirm=t"
+    ]
+  },
+  "screen-recorder": {
+    "tag": "screen-recorder-1.4",
+    "title": "Earth of technology for the blind screen recorder 1.4",
+    "filename": "ScreenRecorder-1.4.apk",
+    "size": 902887,
+    "md5": "531d85640ca55ed6b3985c8283b28ea7",
+    "notes": "Version 1.4, versionCode 13.\n\nSettings: one checkbox, Automatic background music to your videos. Ticking it shows the Add attachment button and the volume controls.\nNew checkbox: lower the music when you speak, with the percentage it goes down.\nEverything else is the same as 1.3.",
+    "urls": [
+      "https://drive.usercontent.google.com/download?id=12To8QzL2P3pw0MmzWd7eXWRDNkHONIOe&export=download&confirm=t"
+    ]
+  },
+  "secret-recorder": {
+    "tag": "secret-recorder-1.1",
+    "title": "Secret Recorder 1.1",
+    "filename": "SecretRecorder-1.1.apk",
+    "size": 62273,
+    "md5": "475eeaaff4007ced6d83c442b6fbe7d3",
+    "notes": "Version 1.1, versionCode 2.\n\nShake sensitivity: Low, Medium and High.\nThe gesture fires on the second shake itself, in any direction.\nStart recording and Stop recording buttons on the main screen.\nBattery settings opens the Allow screen and says what to choose.",
+    "urls": [
+      "https://drive.usercontent.google.com/download?id=1Dt901Rx9LZo0XOOUJmqCTChXo1WFbbJt&export=download&confirm=t"
+    ]
+  },
+  "earth": {
+    "tag": "earth-3.5",
+    "title": "Earth of technology for the blind 3.5",
+    "filename": "EarthOfTechnologyForTheBlind-3.5.apk",
+    "size": 16635235,
+    "md5": "22e353c6048c1e98b18676d26fd1e71c",
+    "notes": "Version 3.5, versionCode 18.\n\nNo progress screen where nothing is happening.\nThe Result page has an Edit button that takes the result back into the mix, where more videos can be added.\nSave shows an already previewed mix at once, with no wait.",
+    "urls": [
+      "https://drive.usercontent.google.com/download?id=1RXe9iamB44P9RwRpM4Lmx-EZk1aZjEEy&export=download&confirm=t"
+    ]
+  },
+  "alpha-tts": {
+    "tag": "alpha-tts-1.2",
+    "title": "Alpha TTS 1.2",
+    "filename": "AlphaTTS-1.2.apk",
+    "size": 41315405,
+    "md5": "3771c61fccd36e53c5dee2a5b1053228",
+    "notes": "Version 1.2, versionCode 18.\n\nThe Hindi voice is Raghav, trained from Sant's own recordings, running inside the app fully offline.\nEnglish has one voice, Reed, from Eloquence.\nEvery other voice is gone. Two voices in all: Raghav for Hindi, Reed for English.",
+    "urls": [
+      "https://drive.usercontent.google.com/download?id=1Yd9JFIlRGp-l9cMxQdFWZIezpFwLlTWc&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1A1pKb7VZDupSLSBfISjxwyuy9DbaEd42&export=download&confirm=t"
+    ]
+  },
+  "apk-signer": {
+    "tag": "apk-signer-1.05",
+    "title": "APK Signer 1.05",
+    "filename": "ApkSigner-1.05.apk",
+    "size": 137205306,
+    "md5": "fda2feedb5701339f46ffba7526844c4",
+    "notes": "Version 1.05, versionCode 177.\n\nThe reason the app closed itself is fixed: the agent service is a specialUse service with no time limit, and it stops itself when the work is done.\nWork in the background now survives leaving the chat, the project or the app, and a notification comes when it finishes.\nThe chat shows only the agent's own words and the end of the work.\nBuild rules: only android.* and java.*, no androidx, no Gradle, no outside libraries.",
+    "urls": [
+      "https://drive.usercontent.google.com/download?id=12uyH6q5ZlSalTnvar_H2iXgdez1cug42&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1_3MDL5LpY0WulhB_XxOo4vl3Ww47aVOu&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1X7rB5yRULiezz0ZmY2bIDkRtrQv6uHwB&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1hYlOXkTJsZmZws4lhUXm1rM1mp8Dl0eC&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1jonAHGbyvK-0zLAl5JfSzacv3luoSVZa&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=11AVP_vydtdgJhdgoCAfappr06cuUALNG&export=download&confirm=t"
+    ]
+  }
+}
