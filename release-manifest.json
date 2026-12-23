@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.56.0",
-    "title": "Accessible Games 3.56.0",
-    "filename": "AccessibleGames-3.56.0.apk",
+    "tag": "accessible-games-3.61.0",
+    "title": "Accessible Games 3.61.0",
+    "filename": "AccessibleGames-3.61.0.apk",
     "size": 25107280,
-    "md5": "48a3176766195b2ead3b280762e5b0f6",
-    "notes": "Version 3.56.0, versionCode 159. Android 10 and newer.\n\nEvery button now stays in the swipe path, so a screen reader reads it as a button you can press. Headings stay plain text you can read but never land on, and the notification box is the one heading you can land on.\nThe match box in every game can be swiped to and read, in all six games, not only hand cricket.\nA dropdown list opens straight onto its choices with no heading above them; the heading above each dropdown on the page still says what it is.\nA robot match no longer shows the buttons that need another player: sending a message, sending a voice message, alerting users and sharing an invite.",
+    "md5": "86e32452ca5b045514770c285f95213a",
+    "notes": "Version 3.61.0, versionCode 164. Android 10 and newer.\n\nEvery room now looks and works the same in every section, and the line beside Start Game says whose room it is, the game, and its figures: rounds, or overs and wickets, or the chess colour and category.\nThe room list shows each room the same way: whose room it is, the game with its rounds or overs and wickets, the time, and whether the room is live.\nA room is deleted the moment its creator leaves it, whether they leave the room or leave a match, and a room whose match is running is never mistaken for an old room.\nIf the creator closes a room while you are in it, the app says so and takes you home, instead of leaving you on a board that has stopped.\nIn a robot match, the message, voice, alert and invite buttons now say in one sentence why they cannot work there.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1zaq8NDI-c9fBLQUtgUCHT-xygUuM7MHx"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1YEBlEy_jGjCgKbau1NaaBLiR8pYeOzQ5"
     ]
   },
   "screen-recorder": {
