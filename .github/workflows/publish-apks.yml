@@ -1,0 +1,23 @@
+name: Publish app APKs to releases
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Key from release-manifest.json, or all
+        required: true
+        default: all
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download each APK, check its size and md5, attach it to its release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PICK: ${{ github.event.inputs.app }}
+        run: python3 publish-apks.py
