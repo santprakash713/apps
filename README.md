@@ -1,17 +1,49 @@
 # Sant Prakash All Apps
 
-The GitHub Pages site at https://santprakash713.github.io/apps/ : one page per app, a hub page that lists them, and a download button per app that points at a GitHub release in this repository.
+The GitHub Pages site at https://santprakash713.github.io/apps/ : a hub page that lists every app, one page per app, and a download button per app that points at a GitHub release in this repository.
+
+## The apps on the site
+
+| App | Page | Package | Version | versionCode | APK size | Android |
+| --- | --- | --- | --- | --- | --- | --- |
+| Notepad | `notepad.html` | com.sant.notepad | 6.27 | 34 | 210,797,954 | 5.0 |
+| Accessible Games | `accessible-games.html` | com.sant.accessiblegames | 3.37.0 | 139 | 24,817,780 | 10 |
+| Earth of technology for the blind screen recorder | `screen-recorder.html` | com.earth.screenrecorder | 1.4 | 13 | 902,887 | 5.0 |
+| APK Signer | `apk-signer.html` | com.sant.apksigner | 1.05 | 177 | 137,205,306 | 5.0 |
+| Secret Recorder | `secret-recorder.html` | com.sant.secretrecorder | 1.1 | 2 | 62,273 | 10 |
+| Earth of technology for the blind | `earth-of-technology.html` | com.pastwisdom.commandeditor | 3.5 | 18 | 16,635,235 | 10 |
+| Alpha TTS | `alpha-tts.html` | com.sant.drishti | 1.2 | 18 | 41,315,405 | 5.0 |
+
+Checked on 23 December 2026 by reading `versionName`, `versionCode` and `minSdkVersion` out of each APK's own AndroidManifest.xml, not from filenames.
 
 ## Files
 
-- `index.html` - the hub. Lists every app, and carries the version, download button and "what is new" for each.
-- `notepad.html`, `accessible-games.html` - one page per app.
+- `index.html` - the hub. One card per app: version, versionCode, one line about the app, the download button, size and Android version, what is new, and a link to the app's own page. It deliberately carries no long feature lists, so a stale copy of an app's features cannot live here.
+- `notepad.html`, `accessible-games.html`, `screen-recorder.html`, `apk-signer.html`, `secret-recorder.html`, `earth-of-technology.html`, `alpha-tts.html` - one page per app, with the full description.
 - `whatsapp-group-guidelines.html` - the rules of the WhatsApp group, in Hindi, with the Join Group button and every link.
+- `privacy-screen-recorder.html` - the screen recorder's privacy policy.
 - `sitemap.xml` - every page on the site. Update it when a page is added.
 - `robots.txt` - allows crawlers and points at the sitemap.
 - `google4e13b7208d99a7d8.html` - Google Search Console site verification.
+- `release-manifest.json` - one entry per app: release tag, title, notes, asset filename, exact size, md5, and the public Google Drive part URLs the APK is downloaded from.
+- `publish-apks.py` - downloads each entry, checks its size and md5, and creates or updates its GitHub release.
+- `.github/workflows/publish-apks.yml` - runs `publish-apks.py` from the Actions tab, with an input naming one app key or `all`.
 
 The host root (https://santprakash713.github.io/) is a separate repository, `santprakash713.github.io`, holding `index.html` and the `robots.txt` that Google actually reads, with the sitemap line pointing here.
+
+## Publishing a new build (APK and site together)
+
+GitHub's web upload refuses files over 25 MB and so does the Drive upload tool, which is why the large APKs are published through Actions.
+
+1. Get the new APK to Google Drive as public part files (the app's own update feed already holds them: `<app>-update.json` has `partUrl1..N`, `sizeBytes` and `md5`).
+2. Update that app's entry in `release-manifest.json`: new `tag` (`<app>-<version>`), `title`, `notes` (the changelog lines), `filename`, `size`, `md5`, `urls`.
+3. Actions -> "Publish app APKs to releases" -> Run workflow -> `all`, or just that app's key.
+4. When the run is green, check the release has the asset, then update the site in the same step: the app's page (version line with versionCode, download link, size, "What is new"), the app's card on `index.html`, and `lastmod` in `sitemap.xml`.
+5. After the commit, open Search Console for the property https://santprakash713.github.io/apps/ and use URL inspection to request indexing for the changed pages.
+
+## The rule for every new build
+
+Whenever a new build of any app is made, it goes up here in the same step: a new release with the new APK, and the version number, size and "what is new" on both the app's page and the hub. The version shown must match the version inside the APK and in the app's own update feed, never a guess and never a filename.
 
 ## Changing the group rules
 
@@ -21,12 +53,7 @@ The rules on `whatsapp-group-guidelines.html` are one `<li>` per rule, inside `<
 
 ## Adding a new app page
 
-1. Copy an existing app page (`accessible-games.html` is the most current example) and keep its head, styles and structure. Change the title, meta description, the JSON-LD `name`, `softwareVersion`, `downloadUrl`, the heading, the version line, the download button and the "What is new in X" list.
-2. Add the app to `index.html`: the nav list item, the section with the same fields, and the JSON-LD ItemList entry.
-3. Add the new page's URL to `sitemap.xml` with today's date as `lastmod`, and refresh `lastmod` on any page whose text changed.
-4. Publish a release here: tag `<app>-<version>` (for example `accessible-games-3.30.0`), asset `<App>-<version>.apk`, and point the page's download link at `https://github.com/santprakash713/apps/releases/download/<tag>/<file>`.
-5. After the commit, open Search Console for the property https://santprakash713.github.io/apps/ and use URL inspection to request indexing for the changed pages.
-
-## The rule for every new build
-
-Whenever a new build of any app is made, it goes up here in the same step: replace the old APK with a new release, and replace the version number and version text on the page. The version shown must match the version in the app's own update feed, not a guess.
+1. Copy an existing app page and keep its head, styles and structure. Change the title, meta description, the JSON-LD `name`, `softwareVersion`, `downloadUrl`, the heading, the version line, the download button and the "What is new in X" list.
+2. Add the app to `index.html`: the nav list item, the card, and the JSON-LD ItemList entry.
+3. Add the app to `release-manifest.json` and publish its release with the workflow.
+4. Add the new page's URL to `sitemap.xml` with today's date as `lastmod`, and refresh `lastmod` on any page whose text changed.
