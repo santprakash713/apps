@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.38.0",
-    "title": "Accessible Games 3.38.0",
-    "filename": "AccessibleGames-3.38.0.apk",
-    "size": 24857432,
-    "md5": "ba367d1046da09752f5a2b69fe4d6156",
-    "notes": "Version 3.38.0, versionCode 140. Android 10 and newer.\n\nEvery room now has an invite link and a short room code. The room's creator gets Share Room Invite Link, which sends the game name, the link and the code, so a friend can join the same room.\nTapping an invite link opens Accessible Games straight into that room, or into the sign-in screen first if you are not signed in, and then the room.\nIf the room in a link has been deleted, the app opens and says the room has been deleted, with an OK button.\nEach room's link is its own, so a link sent yesterday opens yesterday's room, or says it was deleted, and never a room made today.\nThe room's creator gets Alert Users: everybody in the room hears a bell twice, one second apart, and the button comes back after ten seconds.\nThe Custom Room screen has a code box and Join with a code, for a room code read out or sent as text.",
+    "tag": "accessible-games-3.39.0",
+    "title": "Accessible Games 3.39.0",
+    "filename": "AccessibleGames-3.39.0.apk",
+    "size": 24993560,
+    "md5": "0e441fcb5de29f1eaa0111215018cc09",
+    "notes": "Version 3.39.0, versionCode 141. Android 10 and newer.\n\nHand Cricket is in. Play Online Hand Cricket Game opens the room screen with Hand Cricket already chosen, Player 1 and Player 2 in place of the slots. Select Overs from 1 to 20 and Select Wickets from 1 to 10, a coin toss, then ball by ball with the 0 to 6 row. Every ball is announced, with its own sound for each result. The score, the target, the required runs and the balls left are on the match screen, and nothing on that screen scrolls. Hand Cricket is also in the robot list.\nEvery game now has Send Message, Send Voice Message, Chat History, Update Game Format, Alert Users and Share Room Invite Link at the top, in that order.\nUpdate Game Format is back in every room.\nPlayers can be moved between slots again: any empty slot is offered, every move is announced, and online and offline are said as they happen. The room screen no longer scrolls.\nYour win percentage is shown beside games played and games won.\nJoin with a code has been removed. The room code and Share Room Invite Link are still there.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1aL5ESPULd7VHERqctmJTpXZUQJ145jUj"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=16go3UauIx9t8Yn5VVMpEsnB1q5eOZKXF"
     ]
   },
   "screen-recorder": {
