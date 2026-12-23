@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.49.0",
-    "title": "Accessible Games 3.49.0",
-    "filename": "AccessibleGames-3.49.0.apk",
-    "size": 25050672,
-    "md5": "a45c59b257ac41ffe4ce96976723063a",
-    "notes": "Version 3.49.0, versionCode 152. Android 10 and newer.\n\nBlocking a player now says exactly one line: the blocked phone hears that the room creator kicked him out, and every other phone hears Sant Prakash left the lobby, once each.",
+    "tag": "accessible-games-3.54.0",
+    "title": "Accessible Games 3.54.0",
+    "filename": "AccessibleGames-3.54.0.apk",
+    "size": 25134396,
+    "md5": "f86bffd239aae47b55c9a92ec83a9dd5",
+    "notes": "Version 3.54.0, versionCode 157. Android 10 and newer.\n\nEvery match now opens with a start sound and closes with its own end sound, and the toss has a bigger, sharper coin clack.\nSomebody coming into a room and somebody leaving each have their own sound, and the person's name is said.\nThe room shows the game and its numbers beside Start Game, and says them aloud when the room opens.\nEvery game screen shows the game's name and the time left, and leaving a match asks the same question in every game.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1CnpFg_9C9L7_VrJ0Yzm2wdeyVwyP4ekI"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1vwszSqRdoC1bU-AXYSLY-zPV8ty79ngM"
     ]
   },
   "screen-recorder": {
