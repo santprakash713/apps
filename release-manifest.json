@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.39.0",
-    "title": "Accessible Games 3.39.0",
-    "filename": "AccessibleGames-3.39.0.apk",
-    "size": 24993560,
-    "md5": "0e441fcb5de29f1eaa0111215018cc09",
-    "notes": "Version 3.39.0, versionCode 141. Android 10 and newer.\n\nHand Cricket is in. Play Online Hand Cricket Game opens the room screen with Hand Cricket already chosen, Player 1 and Player 2 in place of the slots. Select Overs from 1 to 20 and Select Wickets from 1 to 10, a coin toss, then ball by ball with the 0 to 6 row. Every ball is announced, with its own sound for each result. The score, the target, the required runs and the balls left are on the match screen, and nothing on that screen scrolls. Hand Cricket is also in the robot list.\nEvery game now has Send Message, Send Voice Message, Chat History, Update Game Format, Alert Users and Share Room Invite Link at the top, in that order.\nUpdate Game Format is back in every room.\nPlayers can be moved between slots again: any empty slot is offered, every move is announced, and online and offline are said as they happen. The room screen no longer scrolls.\nYour win percentage is shown beside games played and games won.\nJoin with a code has been removed. The room code and Share Room Invite Link are still there.",
+    "tag": "accessible-games-3.44.0",
+    "title": "Accessible Games 3.44.0",
+    "filename": "AccessibleGames-3.44.0.apk",
+    "size": 25011376,
+    "md5": "7f3b5799e5364bc0578105660c5d29c2",
+    "notes": "Version 3.44.0, versionCode 146. Android 10 and newer.\n\nThe result at the end of a match is now the same on both phones: the roles are only swapped when the first innings ends, so neither phone can name the wrong winner.\nThe second innings still opens with Required X runs from Y balls, and the innings change board still shows the target before it.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=16go3UauIx9t8Yn5VVMpEsnB1q5eOZKXF"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1r8AmcP9DIv961snsDMjzhc6oT2oJcHVa"
     ]
   },
   "screen-recorder": {
