@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.64.1",
-    "title": "Accessible Games 3.64.1",
-    "filename": "AccessibleGames-3.64.1.apk",
-    "size": 25992965,
-    "md5": "a43f54d9f261d083ea1b6eb9cce05616",
-    "notes": "Version 3.64.1, versionCode 168. Android 10 and newer.\n\nThe waiting list is back, and every section now announces it.\nLive announcements use the game's own words: player one, player two, the waiting list, house C, house D, removed. They no longer cut each other off.\nThe scoreboard now stays on screen all through the match, in every game.\nThe room screen has been rebuilt so that nothing falls off the bottom, without adding scrolling.\nSend Message has three tabs that are always visible, with big emoji, and Presets with a heading for each expression, Previous and Next, and 101 meme sound clips.\nAn out now has its own sound and a half second vibration.\nGroup info has a Delete group button for the owner of the group.\nThe chat screens have a single row at the top.\nThere is a voice message bar with Discard, Pause and Send.\nA robot match now has its own chat that works.",
+    "tag": "accessible-games-3.65.5",
+    "title": "Accessible Games 3.65.5",
+    "filename": "AccessibleGames-3.65.5.apk",
+    "size": 25992961,
+    "md5": "c7dc261bbc777e8f49d6496e53d82af1",
+    "notes": "Version 3.65.5, versionCode 175. Android 10 and newer.\n\nThe crash in the group chat is fixed.\nThe waiting list is visible and announced in every section, without scrolling.\nAnnouncements are said once, and they are cut cleanly when the play moves on.\nA match ends with the result, then a Scoreboard button, then Close.\nIf the other player quits or runs out of time, you win the match and your level goes up, in all six games.\nThe clock keeps running while the app is in the background, and the match then resumes, or ends as a run out.\nA robot match has its own chat that works.\nThe Presets tab has 101 meme sound clips, with a heading for each group of expressions.\nSend Message has three tabs with no heading above them, and it remembers the last tab you used.\nThe voice message screen has Cancel, Review and Send, with a timer.\nEvery button now gives the same press feedback.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1uuydtqNn4p6nf67H0rZHaQy9sN8GZJ-E"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1lIpN3N1wZK7V8iUkNgnoJY1nBIikqkFC"
     ]
   },
   "screen-recorder": {
