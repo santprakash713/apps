@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.61.0",
-    "title": "Accessible Games 3.61.0",
-    "filename": "AccessibleGames-3.61.0.apk",
-    "size": 25107280,
-    "md5": "86e32452ca5b045514770c285f95213a",
-    "notes": "Version 3.61.0, versionCode 164. Android 10 and newer.\n\nEvery room now looks and works the same in every section, and the line beside Start Game says whose room it is, the game, and its figures: rounds, or overs and wickets, or the chess colour and category.\nThe room list shows each room the same way: whose room it is, the game with its rounds or overs and wickets, the time, and whether the room is live.\nA room is deleted the moment its creator leaves it, whether they leave the room or leave a match, and a room whose match is running is never mistaken for an old room.\nIf the creator closes a room while you are in it, the app says so and takes you home, instead of leaving you on a board that has stopped.\nIn a robot match, the message, voice, alert and invite buttons now say in one sentence why they cannot work there.",
+    "tag": "accessible-games-3.64.1",
+    "title": "Accessible Games 3.64.1",
+    "filename": "AccessibleGames-3.64.1.apk",
+    "size": 25992965,
+    "md5": "a43f54d9f261d083ea1b6eb9cce05616",
+    "notes": "Version 3.64.1, versionCode 168. Android 10 and newer.\n\nThe waiting list is back, and every section now announces it.\nLive announcements use the game's own words: player one, player two, the waiting list, house C, house D, removed. They no longer cut each other off.\nThe scoreboard now stays on screen all through the match, in every game.\nThe room screen has been rebuilt so that nothing falls off the bottom, without adding scrolling.\nSend Message has three tabs that are always visible, with big emoji, and Presets with a heading for each expression, Previous and Next, and 101 meme sound clips.\nAn out now has its own sound and a half second vibration.\nGroup info has a Delete group button for the owner of the group.\nThe chat screens have a single row at the top.\nThere is a voice message bar with Discard, Pause and Send.\nA robot match now has its own chat that works.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1YEBlEy_jGjCgKbau1NaaBLiR8pYeOzQ5"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1uuydtqNn4p6nf67H0rZHaQy9sN8GZJ-E"
     ]
   },
   "screen-recorder": {
