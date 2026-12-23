@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.37.0",
-    "title": "Accessible Games 3.37.0",
-    "filename": "AccessibleGames-3.37.0.apk",
-    "size": 24817780,
-    "md5": "4bf51a925fc0697dfa1116c72d337389",
-    "notes": "Version 3.37.0, versionCode 139. Android 10 and newer.\n\nA voice message being recorded is no longer lost: Back, the screen going off or another app keeps what was recorded, and coming back carries on from the same place.\nThe Send button while recording now sends it; before, it started another recording and sent nothing.\nOpening a group or a chat no longer brings back notifications for messages already received.\nPlain text that cannot be tapped is now a heading instead of a stop of its own.",
+    "tag": "accessible-games-3.38.0",
+    "title": "Accessible Games 3.38.0",
+    "filename": "AccessibleGames-3.38.0.apk",
+    "size": 24857432,
+    "md5": "ba367d1046da09752f5a2b69fe4d6156",
+    "notes": "Version 3.38.0, versionCode 140. Android 10 and newer.\n\nEvery room now has an invite link and a short room code. The room's creator gets Share Room Invite Link, which sends the game name, the link and the code, so a friend can join the same room.\nTapping an invite link opens Accessible Games straight into that room, or into the sign-in screen first if you are not signed in, and then the room.\nIf the room in a link has been deleted, the app opens and says the room has been deleted, with an OK button.\nEach room's link is its own, so a link sent yesterday opens yesterday's room, or says it was deleted, and never a room made today.\nThe room's creator gets Alert Users: everybody in the room hears a bell twice, one second apart, and the button comes back after ten seconds.\nThe Custom Room screen has a code box and Join with a code, for a room code read out or sent as text.",
     "urls": [
-      "https://drive.usercontent.google.com/download?id=1knrSQ0iiXRWrAOiA3_ByTS-3K1lIi9AV&export=download&confirm=t"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1aL5ESPULd7VHERqctmJTpXZUQJ145jUj"
     ]
   },
   "screen-recorder": {
