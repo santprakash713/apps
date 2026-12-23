@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.44.0",
-    "title": "Accessible Games 3.44.0",
-    "filename": "AccessibleGames-3.44.0.apk",
-    "size": 25011376,
-    "md5": "7f3b5799e5364bc0578105660c5d29c2",
-    "notes": "Version 3.44.0, versionCode 146. Android 10 and newer.\n\nThe result at the end of a match is now the same on both phones: the roles are only swapped when the first innings ends, so neither phone can name the wrong winner.\nThe second innings still opens with Required X runs from Y balls, and the innings change board still shows the target before it.",
+    "tag": "accessible-games-3.49.0",
+    "title": "Accessible Games 3.49.0",
+    "filename": "AccessibleGames-3.49.0.apk",
+    "size": 25050672,
+    "md5": "a45c59b257ac41ffe4ce96976723063a",
+    "notes": "Version 3.49.0, versionCode 152. Android 10 and newer.\n\nBlocking a player now says exactly one line: the blocked phone hears that the room creator kicked him out, and every other phone hears Sant Prakash left the lobby, once each.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1r8AmcP9DIv961snsDMjzhc6oT2oJcHVa"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1CnpFg_9C9L7_VrJ0Yzm2wdeyVwyP4ekI"
     ]
   },
   "screen-recorder": {
