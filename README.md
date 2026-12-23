@@ -42,6 +42,12 @@ GitHub's web upload refuses files over 25 MB and so does the Drive upload tool, 
 4. When the run is green, check the release has the asset, then update the site in the same step: the app's page (version line with versionCode, download link, size, "What is new"), the app's card on `index.html`, and `lastmod` in `sitemap.xml`.
 5. After the commit, open Search Console for the property https://santprakash713.github.io/apps/ and use URL inspection to request indexing for the changed pages.
 
+## A trap when uploading files in the browser
+
+GitHub's upload page keeps a name counter for the session: if a file with the same name was staged once already, the next one is staged as `name (2).ext` and committing it creates a stray second file instead of replacing the first. That is how `accessible-games (2).html` and two extra sitemaps once ended up in this repository.
+
+So after uploading, read the file name the page shows before pressing Commit. It must be exactly the real name. If it has a "(n)" in it, close that tab, release the browser and start a fresh session, then upload again. After any upload, check the repository listing for stray `name (n).ext` files and delete them from the file page's menu (More file actions, Delete file).
+
 ## The rule for every new build
 
 Whenever a new build of any app is made, it goes up here in the same step: a new release with the new APK, and the version number, size and "what is new" on both the app's page and the hub. The version shown must match the version inside the APK and in the app's own update feed, never a guess and never a filename.
