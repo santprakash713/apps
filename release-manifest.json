@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.33",
-    "title": "Accessible Games 3.66.33",
-    "filename": "AccessibleGames-3.66.33.apk",
-    "size": 26110957,
-    "md5": "40b95f50205cbe5c9e7d67480a52179c",
-    "notes": "Version 3.66.33, versionCode 209. Android 10 and newer.\n\nWhen the other player quits, the result board stays in his hand until he presses Close: nothing closes it behind him and nothing sends him home.\nA finished match in every game stays finished: a room closing behind the result is never read as the other player quitting.\nThe win and the level go up once, whether the other player quit or ran out of time.\nA room left behind by a quit is cleared the next time the app opens.\nAfter a hit the ball is named again: Bowler <name>, <runs>, and Bowler <name>, that's out, <batter>.",
+    "tag": "accessible-games-1.00",
+    "title": "Accessible Games 1.00",
+    "filename": "AccessibleGames-1.00.apk",
+    "size": 26029021,
+    "md5": "eef4923174c01e8019af58eea3ab8e90",
+    "notes": "Version 1.00, versionCode 210. Android 10 and newer.\n\nThe app as it was before the squad update, unchanged, under the version name 1.00.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1bESunBV1gCgbhAijQ4Gy4GhIV6CBSh5H"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1OUiSiXR05QzJs-ORohxQwX5mMLk8fPfL"
     ]
   },
   "screen-recorder": {
