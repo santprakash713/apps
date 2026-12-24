@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.20",
-    "title": "Accessible Games 3.66.20",
-    "filename": "AccessibleGames-3.66.20.apk",
+    "tag": "accessible-games-3.66.22",
+    "title": "Accessible Games 3.66.22",
+    "filename": "AccessibleGames-3.66.22.apk",
     "size": 26029025,
-    "md5": "514aec50f606aed86231b25784665cd7",
-    "notes": "Version 3.66.20, versionCode 196. Android 10 and newer.\n\nAlert Users and Share Room Invite Link are gone from the match screen, where they never belonged. They stay on the room screen.\nLeaving a match no longer says the room was closed by the creator. It says the other player left the match.\nThe sound you heard when you pressed a number while it was not your turn is back.",
+    "md5": "f07d30915c02c7b1325c91e0c2ba5ab5",
+    "notes": "Version 3.66.22, versionCode 198. Android 10 and newer.\n\nWhen the other player leaves the match, your phone says who left and that you won, with a Scoreboard button and a Close button and nothing else.\nThe Scoreboard now shows both players' runs, overs and wickets for both innings, and it has its own Close.\nLeaving a match yourself goes straight home, with no result screen.\nTapping a number on a turn that is not yours gives the same tap sound as before, at its own pitch and speed.\nEvery sound now plays to its end and sounds layer: a tap and a six are both heard in full.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1q9YI9QOpDcCWYz90-ivjyXhpeF0DX0bW"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=13XX_IViLDIHQzAOOvRTNfAVO_FSqHblT"
     ]
   },
   "screen-recorder": {
