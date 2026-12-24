@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.28",
-    "title": "Accessible Games 3.66.28",
-    "filename": "AccessibleGames-3.66.28.apk",
+    "tag": "accessible-games-3.66.30",
+    "title": "Accessible Games 3.66.30",
+    "filename": "AccessibleGames-3.66.30.apk",
     "size": 26110961,
-    "md5": "3b1b22d97f59cc627c58d771fa734e00",
-    "notes": "Version 3.66.28, versionCode 204. Android 10 and newer.\n\nThe toss is heard in full before anything happens: the call, then about a second later what the coin was, then who won it, and only then the choice of batting or bowling.\nNothing is chosen until Bat now or Ball now is pressed. No selection page opens before it, the robot picks nothing before it, and Back does not get past it: the same page opens again until a player is chosen.\nIn a squad match the robot takes its own picks and never yours, and its ball and its hit always come, one of each, on every ball.\nThe game's name is off the game screen, and the innings change is a clean board with the role, the score and the target.\nTime Left is gone from every game against the robot, and a slow move there can never lose the match on time. It stays in online games.\nEvery heading in the app is a plain line the cursor passes over, except the notice on the home page.\nThe game screens no longer scroll: the whole board is on the screen at once.\nThe update downloads by itself in the background as soon as one is found, the home page says New version available and says it aloud, and the update page follows the download to 100 percent before Install and Close.",
+    "md5": "a9a309c273b2ae862d25711166e35eb7",
+    "notes": "Version 3.66.30, versionCode 206. Android 10 and newer.\n\nThe ball cycle never stops: after every ball the next one follows by itself, in a squad match and in a one-to-one match, against the robot and online.\nOnly the announcements he asked for: the toss lines, You are batting or You are bowling, Please select your striker, non-striker or bowler, New striker, New non-striker, New bowler, Bowler X that's out, the score, and the box's own lines.\nThe toss can never be left hanging by a stopped voice: the board moves on by itself if the lines do not finish.\nThe robot's ball always comes, even when the voice is still talking, and it never picks a player before the striker, the non-striker and the bowler are all in place.\nThe innings change says the role and the score and shows the target, and nothing else.\nNo Match starting line anywhere, and no bowler figures read out after a ball.\nThe game screens keep the same order, the same place for every line, and no scrolling.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1JzVIL5MtM9xuRpC7UWeJv6ZFkVkDMbf6"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=17yyxxbNqamSfmcty1DW9uMWXOZfK1UuP"
     ]
   },
   "screen-recorder": {
