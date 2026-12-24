@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.24",
-    "title": "Accessible Games 3.66.24",
-    "filename": "AccessibleGames-3.66.24.apk",
+    "tag": "accessible-games-3.66.25",
+    "title": "Accessible Games 3.66.25",
+    "filename": "AccessibleGames-3.66.25.apk",
     "size": 26110957,
-    "md5": "28bf3e3209841a2c589d12de93c1b146",
-    "notes": "Version 3.66.24, versionCode 200. Android 10 and newer.\n\nSend Message, Send Voice Message and Chat History now appear on the game screen alone; the toss, the innings change, the win or loss board and a player pick show only what is needed.\nAgainst the robot the robot now makes every choice on its own side: its own bowler when it bowls, its own striker and non-striker when it bats.\nThere is no clock and no run out against the robot.\nA robot squad match now asks for your own squad as well, custom squads included, and the two squads can never be the same one.\nChoosing a striker, a non-striker or a bowler is now its own screen, so the match board and the choice never overlap.\nA strip after the run buttons shows the striker, the non-striker and the bowler in three equal boxes, and the score and balls left follow them.",
+    "md5": "b02f47be9e07cf3cf2b2d5adf80352bd",
+    "notes": "Version 3.66.25, versionCode 201. Android 10 and newer.\n\nHand Cricket shows the striker, the non-striker and the bowler in three equal boxes under the run buttons, with the player's name and his figures, striker and non-striker as runs and balls and the bowler as runs, wickets and overs.\nA line under the game's name says who is bowling and who is batting, and it changes by itself when the innings turn.\nEvery selection is said aloud the moment it is made, on both phones: New striker, New non-striker, New bowler.\nNo ball can be played until the striker, the non-striker and the bowler are all chosen, and the phone that is waiting is told which one it is waiting for.\nChoosing a player is now its own screen, so the match and the choice never share the board.\nAgainst the robot the robot makes its own choices, answers faster, and there is no clock and no run out.\nA robot squad match asks for your own squad as well, custom squads included, and the two squads can never be the same one.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1kaOe_qLtVT2LYTAwE8KVFpVkpb-T_stV"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1I9Q8SDUA0QvpPM3CXKCcSjXtGbbbLu4k"
     ]
   },
   "screen-recorder": {
