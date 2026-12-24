@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.65.5",
-    "title": "Accessible Games 3.65.5",
-    "filename": "AccessibleGames-3.65.5.apk",
-    "size": 25992961,
-    "md5": "c7dc261bbc777e8f49d6496e53d82af1",
-    "notes": "Version 3.65.5, versionCode 175. Android 10 and newer.\n\nThe crash in the group chat is fixed.\nThe waiting list is visible and announced in every section, without scrolling.\nAnnouncements are said once, and they are cut cleanly when the play moves on.\nA match ends with the result, then a Scoreboard button, then Close.\nIf the other player quits or runs out of time, you win the match and your level goes up, in all six games.\nThe clock keeps running while the app is in the background, and the match then resumes, or ends as a run out.\nA robot match has its own chat that works.\nThe Presets tab has 101 meme sound clips, with a heading for each group of expressions.\nSend Message has three tabs with no heading above them, and it remembers the last tab you used.\nThe voice message screen has Cancel, Review and Send, with a timer.\nEvery button now gives the same press feedback.",
+    "tag": "accessible-games-3.66.14",
+    "title": "Accessible Games 3.66.14",
+    "filename": "AccessibleGames-3.66.14.apk",
+    "size": 25989981,
+    "md5": "296e31a77f0ba4f3ff70887925c2f5e1",
+    "notes": "Version 3.66.14, versionCode 190. Android 10 and newer.\n\nThe score of every ball is said on both phones, and then each phone says what to do next: select your ball, select your hit, waiting for the ball, or waiting for the hit. If you pick a number while a line is still being spoken, that line stops at once and your own prompt speaks.\nSound effects no longer stop part way, and they play over each other: the out of turn click finishes even when a six lands on top of it.\nThe six keeps its voice and its claps, and now fades away smoothly instead of stopping dead.\nA match ends with the result line, then Scoreboard and Close, in every game, and the chat buttons and everything else leave the screen.\nThe toss prompt goes only to the side that has to choose: if you win the toss you are asked to select, and if the robot wins it says it is selecting and then says what it chose.\nThe choosing board opens the instant the toss result is known, and the voice plays over it.\nThe group chat scrolls to the newest message while you are in it, including when you send one.\nSend Message is the same screen everywhere, in every game and every mode: Keyboard, Emoji and Presets, with no heading.\nThe room says only what changes under you: someone arriving, someone leaving, someone selecting, and any change to the game. Everything else is written on the screen for TalkBack.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1lIpN3N1wZK7V8iUkNgnoJY1nBIikqkFC"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1oBpevFwhPOx3mzY9aDyd-TaIX1n0hTpT"
     ]
   },
   "screen-recorder": {
