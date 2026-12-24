@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.27",
-    "title": "Accessible Games 3.66.27",
-    "filename": "AccessibleGames-3.66.27.apk",
-    "size": 26110957,
-    "md5": "3c0c6ada5308d93fcd5b192846e395b9",
-    "notes": "Version 3.66.27, versionCode 203. Android 10 and newer.\n\nBat now, Ball now and choosing a player now answer with the same click and the same press as Start Game, on every phone.\nWho is bowling and who is batting sit as two plain lines right under the game's name, the bowling side above and the batting side below, in a one-to-one match as well as in a squad match. The cursor passes over them, and they change by themselves the moment the strike, the bowler or the innings changes.\nThe Bat now and Ball now board, the You are batting board, the innings change and the final scoreboard carry only what is needed: no player lines and no extra headings.\nThe toss is heard in full before anything is chosen: the call, what the coin was, who won it, and then the choice of batting or bowling. The striker, the non-striker and the bowler are asked for only after that.\nNothing new is made on the screen while a match runs. Every line, every name and every figure is written into the line that is already there, so the screen never moves and never jumps.\nExplore keeps Choose Theme, and now carries Manage Sounds and Announcement, which opens the sounds page where every sound and announcement can be heard and set.",
+    "tag": "accessible-games-3.66.28",
+    "title": "Accessible Games 3.66.28",
+    "filename": "AccessibleGames-3.66.28.apk",
+    "size": 26110961,
+    "md5": "3b1b22d97f59cc627c58d771fa734e00",
+    "notes": "Version 3.66.28, versionCode 204. Android 10 and newer.\n\nThe toss is heard in full before anything happens: the call, then about a second later what the coin was, then who won it, and only then the choice of batting or bowling.\nNothing is chosen until Bat now or Ball now is pressed. No selection page opens before it, the robot picks nothing before it, and Back does not get past it: the same page opens again until a player is chosen.\nIn a squad match the robot takes its own picks and never yours, and its ball and its hit always come, one of each, on every ball.\nThe game's name is off the game screen, and the innings change is a clean board with the role, the score and the target.\nTime Left is gone from every game against the robot, and a slow move there can never lose the match on time. It stays in online games.\nEvery heading in the app is a plain line the cursor passes over, except the notice on the home page.\nThe game screens no longer scroll: the whole board is on the screen at once.\nThe update downloads by itself in the background as soon as one is found, the home page says New version available and says it aloud, and the update page follows the download to 100 percent before Install and Close.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1uEYYrnk2j45eNsJlR4SJ21w3tlcZ9zAn"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1JzVIL5MtM9xuRpC7UWeJv6ZFkVkDMbf6"
     ]
   },
   "screen-recorder": {
