@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.18",
-    "title": "Accessible Games 3.66.18",
-    "filename": "AccessibleGames-3.66.18.apk",
+    "tag": "accessible-games-3.66.19",
+    "title": "Accessible Games 3.66.19",
+    "filename": "AccessibleGames-3.66.19.apk",
     "size": 26029025,
-    "md5": "277805370a85569f20c421e48704b7ba",
-    "notes": "Version 3.66.18, versionCode 194. Android 10 and newer.\n\nTwo new preset clips. Ram Ram Bhaiyon is the first row of the Friends group, and System Faad Denge is the first row of the Win group. Each one plays on both phones the moment it is tapped.\nNothing else has changed: every other preset row, every other sound and every other screen is as it was.",
+    "md5": "31432b6610379705a74489f9b2d8b8f5",
+    "notes": "Version 3.66.19, versionCode 195. Android 10 and newer.\n\nHand cricket now plays what the other player sends: a text is spoken, a voice message plays, and a preset plays on your phone the moment it arrives, the same as in every other game.\nThe group chat plays a voice message the moment it arrives, without tapping its row.\n\"You are flipping the coin\", or the other player's name with it, is now said in an online match too.\nJoining a room says only that the player entered the lobby.\nThe line that starts a match is said once.\nButtons answer a press with Android's own touch sound and ripple.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1bzicm9FcnDjARQYDQrwtpOQND6iVKyCT"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1o2POLdQpEwPeuZsr2ietE0N7VTpPvOMx"
     ]
   },
   "screen-recorder": {
