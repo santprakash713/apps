@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.25",
-    "title": "Accessible Games 3.66.25",
-    "filename": "AccessibleGames-3.66.25.apk",
+    "tag": "accessible-games-3.66.26",
+    "title": "Accessible Games 3.66.26",
+    "filename": "AccessibleGames-3.66.26.apk",
     "size": 26110957,
-    "md5": "b02f47be9e07cf3cf2b2d5adf80352bd",
-    "notes": "Version 3.66.25, versionCode 201. Android 10 and newer.\n\nHand Cricket shows the striker, the non-striker and the bowler in three equal boxes under the run buttons, with the player's name and his figures, striker and non-striker as runs and balls and the bowler as runs, wickets and overs.\nA line under the game's name says who is bowling and who is batting, and it changes by itself when the innings turn.\nEvery selection is said aloud the moment it is made, on both phones: New striker, New non-striker, New bowler.\nNo ball can be played until the striker, the non-striker and the bowler are all chosen, and the phone that is waiting is told which one it is waiting for.\nChoosing a player is now its own screen, so the match and the choice never share the board.\nAgainst the robot the robot makes its own choices, answers faster, and there is no clock and no run out.\nA robot squad match asks for your own squad as well, custom squads included, and the two squads can never be the same one.",
+    "md5": "e87acc6384f2933ffc16801eb1c8ba1b",
+    "notes": "Version 3.66.26, versionCode 202. Android 10 and newer.\n\nThe Hand Cricket game screen is back in its own order, top to bottom: Send Message, Send Voice Message, Chat History, the game's name, Time Left, who is bowling, who is batting, the announcement box, the run buttons, then the striker, the non-striker and the bowler with their figures, then the score and the balls left.\nThe striker, the non-striker and the bowler read as one line each: the player's name and his runs and balls, or for the bowler his runs, wickets and overs. No labels above them.\nEvery selection is said aloud the moment it is made, on both phones: New striker, New non-striker, New bowler, and the phone that is waiting is told which player the other side is choosing.\nNothing is asked for before the toss: the toss and the batting decision come first, then the striker, the non-striker and the bowler.\nAgainst the robot there is no Time Left and no run out, and the robot makes every choice on its own side.\nA robot squad match asks for your own squad as well, custom squads included, and the two squads can never be the same one.\nChoosing a player is its own screen, so the match and the choice never share the board.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1I9Q8SDUA0QvpPM3CXKCcSjXtGbbbLu4k"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1K3VR20Umwh5BOcZcczD9FjXCE053_aEi"
     ]
   },
   "screen-recorder": {
