@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.30",
-    "title": "Accessible Games 3.66.30",
-    "filename": "AccessibleGames-3.66.30.apk",
-    "size": 26110961,
-    "md5": "a9a309c273b2ae862d25711166e35eb7",
-    "notes": "Version 3.66.30, versionCode 206. Android 10 and newer.\n\nThe ball cycle never stops: after every ball the next one follows by itself, in a squad match and in a one-to-one match, against the robot and online.\nOnly the announcements he asked for: the toss lines, You are batting or You are bowling, Please select your striker, non-striker or bowler, New striker, New non-striker, New bowler, Bowler X that's out, the score, and the box's own lines.\nThe toss can never be left hanging by a stopped voice: the board moves on by itself if the lines do not finish.\nThe robot's ball always comes, even when the voice is still talking, and it never picks a player before the striker, the non-striker and the bowler are all in place.\nThe innings change says the role and the score and shows the target, and nothing else.\nNo Match starting line anywhere, and no bowler figures read out after a ball.\nThe game screens keep the same order, the same place for every line, and no scrolling.",
+    "tag": "accessible-games-3.66.33",
+    "title": "Accessible Games 3.66.33",
+    "filename": "AccessibleGames-3.66.33.apk",
+    "size": 26110957,
+    "md5": "40b95f50205cbe5c9e7d67480a52179c",
+    "notes": "Version 3.66.33, versionCode 209. Android 10 and newer.\n\nWhen the other player quits, the result board stays in his hand until he presses Close: nothing closes it behind him and nothing sends him home.\nA finished match in every game stays finished: a room closing behind the result is never read as the other player quitting.\nThe win and the level go up once, whether the other player quit or ran out of time.\nA room left behind by a quit is cleared the next time the app opens.\nAfter a hit the ball is named again: Bowler <name>, <runs>, and Bowler <name>, that's out, <batter>.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=17yyxxbNqamSfmcty1DW9uMWXOZfK1UuP"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1bESunBV1gCgbhAijQ4Gy4GhIV6CBSh5H"
     ]
   },
   "screen-recorder": {
