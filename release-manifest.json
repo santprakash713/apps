@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.23",
-    "title": "Accessible Games 3.66.23",
-    "filename": "AccessibleGames-3.66.23.apk",
-    "size": 26094553,
-    "md5": "e92b7a362c4be2aae1cbaaa50e22fe54",
-    "notes": "Version 3.66.23, versionCode 199. Android 10 and newer.\n\nHand Cricket has a new mode, Squad vs Squad, with eleven named players on each side, a striker and a non-striker, and a named bowler.\nBefore every ball the striker, the non-striker and the bowler are chosen by name, and the play screen shows the striker's and the non-striker's runs and balls and the bowler's figures.\nA squad can be a country's top experienced 2026 eleven or one you build yourself with a name and eleven players, and only the two players in a match may not share one.\nThe squad scoreboard lists every player who batted or bowled, one player a swipe, and the win screen names the Player of the Match.\nA hat trick, three wickets in a row by the same bowler, brings the crowd and the clapping, and a first-ball out and a duck have their own sounds.\nAgainst the robot there is a new Select Opponent Squad, and the robot's squad can be any country.",
+    "tag": "accessible-games-3.66.24",
+    "title": "Accessible Games 3.66.24",
+    "filename": "AccessibleGames-3.66.24.apk",
+    "size": 26110957,
+    "md5": "28bf3e3209841a2c589d12de93c1b146",
+    "notes": "Version 3.66.24, versionCode 200. Android 10 and newer.\n\nSend Message, Send Voice Message and Chat History now appear on the game screen alone; the toss, the innings change, the win or loss board and a player pick show only what is needed.\nAgainst the robot the robot now makes every choice on its own side: its own bowler when it bowls, its own striker and non-striker when it bats.\nThere is no clock and no run out against the robot.\nA robot squad match now asks for your own squad as well, custom squads included, and the two squads can never be the same one.\nChoosing a striker, a non-striker or a bowler is now its own screen, so the match board and the choice never overlap.\nA strip after the run buttons shows the striker, the non-striker and the bowler in three equal boxes, and the score and balls left follow them.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Pj6yVAei8Ccc8wT-NddFFnMgbYBFDSrQ"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1kaOe_qLtVT2LYTAwE8KVFpVkpb-T_stV"
     ]
   },
   "screen-recorder": {
