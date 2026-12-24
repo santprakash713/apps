@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.22",
-    "title": "Accessible Games 3.66.22",
-    "filename": "AccessibleGames-3.66.22.apk",
-    "size": 26029025,
-    "md5": "f07d30915c02c7b1325c91e0c2ba5ab5",
-    "notes": "Version 3.66.22, versionCode 198. Android 10 and newer.\n\nWhen the other player leaves the match, your phone says who left and that you won, with a Scoreboard button and a Close button and nothing else.\nThe Scoreboard now shows both players' runs, overs and wickets for both innings, and it has its own Close.\nLeaving a match yourself goes straight home, with no result screen.\nTapping a number on a turn that is not yours gives the same tap sound as before, at its own pitch and speed.\nEvery sound now plays to its end and sounds layer: a tap and a six are both heard in full.",
+    "tag": "accessible-games-3.66.23",
+    "title": "Accessible Games 3.66.23",
+    "filename": "AccessibleGames-3.66.23.apk",
+    "size": 26094553,
+    "md5": "e92b7a362c4be2aae1cbaaa50e22fe54",
+    "notes": "Version 3.66.23, versionCode 199. Android 10 and newer.\n\nHand Cricket has a new mode, Squad vs Squad, with eleven named players on each side, a striker and a non-striker, and a named bowler.\nBefore every ball the striker, the non-striker and the bowler are chosen by name, and the play screen shows the striker's and the non-striker's runs and balls and the bowler's figures.\nA squad can be a country's top experienced 2026 eleven or one you build yourself with a name and eleven players, and only the two players in a match may not share one.\nThe squad scoreboard lists every player who batted or bowled, one player a swipe, and the win screen names the Player of the Match.\nA hat trick, three wickets in a row by the same bowler, brings the crowd and the clapping, and a first-ball out and a duck have their own sounds.\nAgainst the robot there is a new Select Opponent Squad, and the robot's squad can be any country.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=13XX_IViLDIHQzAOOvRTNfAVO_FSqHblT"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Pj6yVAei8Ccc8wT-NddFFnMgbYBFDSrQ"
     ]
   },
   "screen-recorder": {
