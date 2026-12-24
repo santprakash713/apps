@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-3.66.26",
-    "title": "Accessible Games 3.66.26",
-    "filename": "AccessibleGames-3.66.26.apk",
+    "tag": "accessible-games-3.66.27",
+    "title": "Accessible Games 3.66.27",
+    "filename": "AccessibleGames-3.66.27.apk",
     "size": 26110957,
-    "md5": "e87acc6384f2933ffc16801eb1c8ba1b",
-    "notes": "Version 3.66.26, versionCode 202. Android 10 and newer.\n\nThe Hand Cricket game screen is back in its own order, top to bottom: Send Message, Send Voice Message, Chat History, the game's name, Time Left, who is bowling, who is batting, the announcement box, the run buttons, then the striker, the non-striker and the bowler with their figures, then the score and the balls left.\nThe striker, the non-striker and the bowler read as one line each: the player's name and his runs and balls, or for the bowler his runs, wickets and overs. No labels above them.\nEvery selection is said aloud the moment it is made, on both phones: New striker, New non-striker, New bowler, and the phone that is waiting is told which player the other side is choosing.\nNothing is asked for before the toss: the toss and the batting decision come first, then the striker, the non-striker and the bowler.\nAgainst the robot there is no Time Left and no run out, and the robot makes every choice on its own side.\nA robot squad match asks for your own squad as well, custom squads included, and the two squads can never be the same one.\nChoosing a player is its own screen, so the match and the choice never share the board.",
+    "md5": "3c0c6ada5308d93fcd5b192846e395b9",
+    "notes": "Version 3.66.27, versionCode 203. Android 10 and newer.\n\nBat now, Ball now and choosing a player now answer with the same click and the same press as Start Game, on every phone.\nWho is bowling and who is batting sit as two plain lines right under the game's name, the bowling side above and the batting side below, in a one-to-one match as well as in a squad match. The cursor passes over them, and they change by themselves the moment the strike, the bowler or the innings changes.\nThe Bat now and Ball now board, the You are batting board, the innings change and the final scoreboard carry only what is needed: no player lines and no extra headings.\nThe toss is heard in full before anything is chosen: the call, what the coin was, who won it, and then the choice of batting or bowling. The striker, the non-striker and the bowler are asked for only after that.\nNothing new is made on the screen while a match runs. Every line, every name and every figure is written into the line that is already there, so the screen never moves and never jumps.\nExplore keeps Choose Theme, and now carries Manage Sounds and Announcement, which opens the sounds page where every sound and announcement can be heard and set.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1K3VR20Umwh5BOcZcczD9FjXCE053_aEi"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1uEYYrnk2j45eNsJlR4SJ21w3tlcZ9zAn"
     ]
   },
   "screen-recorder": {
