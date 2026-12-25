@@ -20,12 +20,12 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-1.02",
-    "title": "Accessible Games 1.02",
-    "filename": "AccessibleGames-1.02.apk",
-    "size": 26127337,
-    "md5": "468ecd1b2be79ae3ecc5cf0475a1ef2c",
-    "notes": "Version 1.02, versionCode 215. Android 10 and newer.\n\nVersion 1.02: the same build as 214, with the version raised so the phone installs it over the old one.\nSquad vs Squad online: the digits are live the moment the bowler's pick arrives, and the next ball starts by itself, so the game never stops after a ball.\nA pick he has already made is never thrown away, so the bowler's choice is taken the first time.\nSteadier sync: the room stays in step with the database, and a dropped connection catches up by itself.\nGroups and Chat: owners and admins see every request waiting with Approve and Cancel; a cancelled or approved request says so beside the group name, with Resend Request beside it.\nRecent Chats says how many messages are unread, in words.\nSend puts the cursor back in the message box; every button answers a press the same way.\nA voice message's Play becomes Pause on the same button, the seek bar follows his hand, and the voice button says nothing extra.\nA new message pulls the chat box down to itself and is spoken at once, without moving the cursor.",
+    "tag": "accessible-games-1.03",
+    "title": "Accessible Games 1.03",
+    "filename": "AccessibleGames-1.03.apk",
+    "size": 26127341,
+    "md5": "d7a0283a6efcc5624ba81833ba2c4da0",
+    "notes": "Version 1.03, versionCode 216. Android 10 and newer.\n\nRun out (time up or all out): the result screen opens on both phones instead of the game screen staying up.\nThe winner hears: You win, then that the other side ran out of time, then the winner's score with the name, then the loser's score with the name. The loser hears: You lose, then You run out of time, then both scores.\nEach phone now gets its own score right, in the first innings as well as the second.\nIn Squad vs Squad the Player of the Match comes from the side that did not run out.",
     "urls": [
       "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Vz1Cx4x37xcgcV9P_XehSevPXhWAB-1_"
     ]
