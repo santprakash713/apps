@@ -20,14 +20,14 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-1.00",
-    "title": "Accessible Games 1.00",
-    "filename": "AccessibleGames-1.00.apk",
-    "size": 26029021,
-    "md5": "eef4923174c01e8019af58eea3ab8e90",
-    "notes": "Version 1.00, versionCode 210. Android 10 and newer.\n\nThe app as it was before the squad update, unchanged, under the version name 1.00.",
+    "tag": "accessible-games-1.02",
+    "title": "Accessible Games 1.02",
+    "filename": "AccessibleGames-1.02.apk",
+    "size": 26127337,
+    "md5": "468ecd1b2be79ae3ecc5cf0475a1ef2c",
+    "notes": "Version 1.02, versionCode 215. Android 10 and newer.\n\nVersion 1.02: the same build as 214, with the version raised so the phone installs it over the old one.\nSquad vs Squad online: the digits are live the moment the bowler's pick arrives, and the next ball starts by itself, so the game never stops after a ball.\nA pick he has already made is never thrown away, so the bowler's choice is taken the first time.\nSteadier sync: the room stays in step with the database, and a dropped connection catches up by itself.\nGroups and Chat: owners and admins see every request waiting with Approve and Cancel; a cancelled or approved request says so beside the group name, with Resend Request beside it.\nRecent Chats says how many messages are unread, in words.\nSend puts the cursor back in the message box; every button answers a press the same way.\nA voice message's Play becomes Pause on the same button, the seek bar follows his hand, and the voice button says nothing extra.\nA new message pulls the chat box down to itself and is spoken at once, without moving the cursor.",
     "urls": [
-      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1OUiSiXR05QzJs-ORohxQwX5mMLk8fPfL"
+      "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Vz1Cx4x37xcgcV9P_XehSevPXhWAB-1_"
     ]
   },
   "screen-recorder": {
@@ -89,6 +89,18 @@
       "https://drive.usercontent.google.com/download?id=1hYlOXkTJsZmZws4lhUXm1rM1mp8Dl0eC&export=download&confirm=t",
       "https://drive.usercontent.google.com/download?id=1jonAHGbyvK-0zLAl5JfSzacv3luoSVZa&export=download&confirm=t",
       "https://drive.usercontent.google.com/download?id=11AVP_vydtdgJhdgoCAfappr06cuUALNG&export=download&confirm=t"
+    ]
+  },
+  "url-downloader": {
+    "tag": "url-downloader-1.5.2",
+    "title": "URL Downloader 1.5.2",
+    "filename": "URLDownloader-1.5.2.apk",
+    "size": 27829174,
+    "md5": "2a091e429db5d2d03b219c8d174a1961",
+    "notes": "Version 1.5.2, versionCode 13. Android 8.0 and newer.\n\nYouTube download no longer stops with a refusal. The app now asks six different YouTube players in turn (Android, Android VR, iPhone, mobile web, web and TV) until one answers, remembers the one that worked and tries it first next time, and if a download is refused it asks YouTube once more by itself before saying anything. Only when every player refuses does it say plainly that YouTube refused this video.\nThe play button and the download now use the same answer from YouTube, so whatever plays will also download.\nThe details and the player start at the same moment instead of one after the other, and a link he pasted a moment ago comes up instantly from memory.\nInstagram and Facebook now work. The reason they did not before was a missing piece inside the app, not the phone: the video engine needs two small code libraries that were left out of the package, so it could not start at all. They are in the app now.\nThe engine's setup now says exactly what it is doing, and if it fails it says the real reason in plain words (space, unpacking, the engine's own error). The first Instagram or Facebook link waits for the engine instead of failing.\nEvery engine failure is written into crash.txt in the Download URL Downloader folder, with the engine's own error text.\nFewer download connections (sixteen instead of twenty four) so YouTube is less likely to refuse the file, still fast.",
+    "urls": [
+      "https://drive.usercontent.google.com/download?id=10WNZqKk2gjLDQ2ixyaLgJx0Yu1As019g&export=download&confirm=t",
+      "https://drive.usercontent.google.com/download?id=1FmTWysvaQWy0nxoFFtjZIhnrYWlWr9ZF&export=download&confirm=t"
     ]
   }
 }
