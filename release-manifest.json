@@ -20,12 +20,12 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-1.03",
-    "title": "Accessible Games 1.03",
-    "filename": "AccessibleGames-1.03.apk",
-    "size": 26127341,
-    "md5": "d7a0283a6efcc5624ba81833ba2c4da0",
-    "notes": "Version 1.03, versionCode 216. Android 10 and newer.\n\nRun out (time up or all out): the result screen opens on both phones instead of the game screen staying up.\nThe winner hears: You win, then that the other side ran out of time, then the winner's score with the name, then the loser's score with the name. The loser hears: You lose, then You run out of time, then both scores.\nEach phone now gets its own score right, in the first innings as well as the second.\nIn Squad vs Squad the Player of the Match comes from the side that did not run out.",
+    "tag": "accessible-games-1.06",
+    "title": "Accessible Games 1.06",
+    "filename": "AccessibleGames-1.06.apk",
+    "size": 20712572,
+    "md5": "0245cb6fe854e988118c3d6f9d94d9be",
+    "notes": "Version 1.06, versionCode 219. Android 10 and newer.\n\nNew mode: Play Online Hand Cricket Team vs Team, last button on the home screen. The old games are unchanged.\nTwo teams, named after two countries picked at random; the names can be changed on the Update Team Name screen.\nEach team shows its name with the number of players in it, like India (2).\nStart Game asks for each team's captain; the captain is marked Captain of Team and picks the striker, non-striker and bowler from his own team.\nToss and result are said by team: your team or the country's name, with both teams' scores and then the Player of the Match.\nA player may be picked again after he is out; the second time his name carries 2, then 3, then 4. A bowler never carries a number.\nUse Custom Squad adds three robot players for testing, one in the first team and two in the second; they play every role on their own.",
     "urls": [
       "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Vz1Cx4x37xcgcV9P_XehSevPXhWAB-1_"
     ]
