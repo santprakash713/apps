@@ -20,12 +20,12 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-1.06",
-    "title": "Accessible Games 1.06",
-    "filename": "AccessibleGames-1.06.apk",
-    "size": 20712572,
-    "md5": "0245cb6fe854e988118c3d6f9d94d9be",
-    "notes": "Version 1.06, versionCode 219. Android 10 and newer.\n\nNew mode: Play Online Hand Cricket Team vs Team, last button on the home screen. The old games are unchanged.\nTwo teams, named after two countries picked at random; the names can be changed on the Update Team Name screen.\nEach team shows its name with the number of players in it, like India (2).\nStart Game asks for each team's captain; the captain is marked Captain of Team and picks the striker, non-striker and bowler from his own team.\nToss and result are said by team: your team or the country's name, with both teams' scores and then the Player of the Match.\nA player may be picked again after he is out; the second time his name carries 2, then 3, then 4. A bowler never carries a number.\nUse Custom Squad adds three robot players for testing, one in the first team and two in the second; they play every role on their own.",
+    "tag": "accessible-games-1.22",
+    "title": "Accessible Games 1.22",
+    "filename": "AccessibleGames-1.22.apk",
+    "size": 20929660,
+    "md5": "1555d31be8c4a4ae60b1ea7887d313ca",
+    "notes": "Version 1.22, versionCode 235. Android 10 and newer.\n\nThe automatic toss now survives a player leaving: if the phone holding the coin leaves the room, the toss is still decided when the thirty seconds are up - by the room's creator, or failing that by the first player still in the match, and every phone works out the same one so two phones never decide at once.\nThe same when the toss winner leaves before choosing: the choice is completed by that same phone and announced to everybody.\nThe countdown is the deciding phone's own count, written into the room every five seconds, so two phones whose clocks have drifted still show the same number.\nThe toss screen's live countdown, the automatic toss, the robot fixes and the creator-leaves handling from the last builds are all in this one.",
     "urls": [
       "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Vz1Cx4x37xcgcV9P_XehSevPXhWAB-1_"
     ]
