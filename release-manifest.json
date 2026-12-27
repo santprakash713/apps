@@ -1,31 +1,23 @@
 {
   "notepad": {
-    "tag": "notepad-6.27",
-    "title": "Notepad 6.27",
-    "filename": "Notepad-6.27.apk",
-    "size": 210797954,
-    "md5": "501936053f87bef37a704d0d1957a34c",
-    "notes": "Version 6.27, versionCode 34. Android 5.0 and newer.\n\nThe update box now says that the phone's package installer will open after the update.",
+    "tag": "notepad-6.28",
+    "title": "Notepad 6.28",
+    "filename": "Notepad-6.28.apk",
+    "size": 111153,
+    "md5": "d5160eba73e6ea66dbac5a2c324f622e",
+    "notes": "Version 6.28, versionCode 35. Android 5.0 and newer.\n\nVoices removed. The app is now 108 KB instead of 201 MB.\nDictation is faster. Text appears as it is written, and a stalled connection retries by itself.\nThe Text Insertion service no longer shows “Not working”, and it reconnects by itself.\nThe Dictate button stays visible while the text box is open.\nDictation now types exactly what you said, word for word, with proper punctuation.",
     "urls": [
-      "https://drive.usercontent.google.com/download?id=1GWlt9v9fKAY1tWXfS8_mJdzunZLdOfnE&export=download&confirm=t",
-      "https://drive.usercontent.google.com/download?id=10Bud6SZ5L1pUzgWEKz9k3-JVXKf0xYvT&export=download&confirm=t",
-      "https://drive.usercontent.google.com/download?id=1RSP6f5TPDA7md0r2bYlkHoek57RYi7KF&export=download&confirm=t",
-      "https://drive.usercontent.google.com/download?id=1cNF9LLXWdXOvIzlz5W8uH0Eir2vuK8jN&export=download&confirm=t",
-      "https://drive.usercontent.google.com/download?id=1hpLve3c2IcuOZjY-1InqQlxWtwCPTbxW&export=download&confirm=t",
-      "https://drive.usercontent.google.com/download?id=1lYvhZgxecYU2dvGsEsCXDsojfPuZPQyC&export=download&confirm=t",
-      "https://drive.usercontent.google.com/download?id=1C1Gr42LubCUG3r4LNnWs2u1gDQqaTkqi&export=download&confirm=t",
-      "https://drive.usercontent.google.com/download?id=1-RNXRz-uv0MC_WN7rBYDx-LqrSlJG3YV&export=download&confirm=t",
-      "https://drive.usercontent.google.com/download?id=1pA84XDGBP2AqhPdWxH-lAJ6tDo0GB66b&export=download&confirm=t"
+      "https://github.com/santprakash713/apps/releases/download/notepad-6.28/Notepad-6.28.apk"
     ],
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-1.22",
-    "title": "Accessible Games 1.22",
-    "filename": "AccessibleGames-1.22.apk",
+    "tag": "accessible-games-1.26",
+    "title": "Accessible Games 1.26",
+    "filename": "AccessibleGames-1.26.apk",
     "size": 20929660,
-    "md5": "1555d31be8c4a4ae60b1ea7887d313ca",
-    "notes": "Version 1.22, versionCode 235. Android 10 and newer.\n\nThe automatic toss now survives a player leaving: if the phone holding the coin leaves the room, the toss is still decided when the thirty seconds are up - by the room's creator, or failing that by the first player still in the match, and every phone works out the same one so two phones never decide at once.\nThe same when the toss winner leaves before choosing: the choice is completed by that same phone and announced to everybody.\nThe countdown is the deciding phone's own count, written into the room every five seconds, so two phones whose clocks have drifted still show the same number.\nThe toss screen's live countdown, the automatic toss, the robot fixes and the creator-leaves handling from the last builds are all in this one.",
+    "md5": "6fb605a5a1a0bbe7eaf259932854223d",
+    "notes": "Version 1.26, versionCode 239. Android 10 and newer.\n\nTeam match bugs have been fixed.",
     "urls": [
       "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Vz1Cx4x37xcgcV9P_XehSevPXhWAB-1_"
     ]
