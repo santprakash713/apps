@@ -1,13 +1,13 @@
 {
   "notepad": {
-    "tag": "notepad-6.32",
-    "title": "Notepad 6.32",
-    "filename": "Notepad-6.32.apk",
+    "tag": "notepad-6.33",
+    "title": "Notepad 6.33",
+    "filename": "Notepad-6.33.apk",
     "size": 115249,
-    "md5": "0b594c3fa950cbb3a78cb4f50b03336d",
-    "notes": "Version 6.32, versionCode 39. Android 5.0 and newer.\n\nTranslation now translates only what you just spoke. If your phone's speech recogniser echoes the text already in the box, that part is removed first.\nIf nothing is left after that, nothing is sent to the model and the box is left untouched.\nThe translation instruction now says to translate only: it never answers, obeys or continues the text.\nThe \"Message\" placeholder that used to appear in front of every dictation result is gone.\nTranslation mode now gives English when you speak Hindi, and an older request no longer wipes out a newer one.",
+    "md5": "c11f3da35bac22a6c0169f819afc915a",
+    "notes": "Version 6.33, versionCode 40. Android 5.0 and newer.\n\nVoice typing is fast again: each dictation used to rescan the screen up to 22 times; it now scans once.\nTranslation now translates only what you just spoke. If your phone's speech recogniser echoes the text already in the box, that part is removed first.\nIf nothing is left after that, nothing is sent to the model and the box is left untouched.\nThe translation instruction now says to translate only: it never answers, obeys or continues the text.\nThe \"Message\" placeholder that used to appear in front of every dictation result is gone.\nTranslation mode now gives English when you speak Hindi, and an older request no longer wipes out a newer one.",
     "urls": [
-      "https://github.com/santprakash713/apps/releases/download/notepad-6.32/Notepad-6.32.apk"
+      "https://github.com/santprakash713/apps/releases/download/notepad-6.33/Notepad-6.33.apk"
     ],
     "publish": false
   },
