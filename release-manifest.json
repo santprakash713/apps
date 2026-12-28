@@ -1,13 +1,13 @@
 {
   "notepad": {
-    "tag": "notepad-6.30",
-    "title": "Notepad 6.30",
-    "filename": "Notepad-6.30.apk",
+    "tag": "notepad-6.31",
+    "title": "Notepad 6.31",
+    "filename": "Notepad-6.31.apk",
     "size": 115249,
-    "md5": "c10d198ecb4b3867773f5998122c4f22",
-    "notes": "Version 6.30, versionCode 37. Android 5.0 and newer.\n\nMinor fixes for speed and stability.\nText now appears as it is written instead of at the end.\nThe screen is read only when something changes, so the app stays light with two dictation buttons.\nTranslation and voice typing each stay on their own track.",
+    "md5": "8f2da124fe11329e0f3c2233cd1abe50",
+    "notes": "Version 6.31, versionCode 38. Android 5.0 and newer.\n\nThe \"Message\" placeholder that used to appear in front of every dictation result is gone.\nTranslation mode now gives English when you speak Hindi, and an older request no longer wipes out a newer one.",
     "urls": [
-      "https://github.com/santprakash713/apps/releases/download/notepad-6.30/Notepad-6.30.apk"
+      "https://github.com/santprakash713/apps/releases/download/notepad-6.31/Notepad-6.31.apk"
     ],
     "publish": false
   },
