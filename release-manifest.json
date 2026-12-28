@@ -12,12 +12,12 @@
     "publish": false
   },
   "accessible-games": {
-    "tag": "accessible-games-1.26",
-    "title": "Accessible Games 1.26",
-    "filename": "AccessibleGames-1.26.apk",
+    "tag": "accessible-games-1.27",
+    "title": "Accessible Games 1.27",
+    "filename": "AccessibleGames-1.27.apk",
     "size": 20929660,
-    "md5": "6fb605a5a1a0bbe7eaf259932854223d",
-    "notes": "Version 1.26, versionCode 239. Android 10 and newer.\n\nTeam match bugs have been fixed.",
+    "md5": "478b45df38c0c1cc831b8698a67baf05",
+    "notes": "Version 1.27, versionCode 240. Android 10 and newer.\n\nTeam match bugs have been fixed.",
     "urls": [
       "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1Vz1Cx4x37xcgcV9P_XehSevPXhWAB-1_"
     ]
